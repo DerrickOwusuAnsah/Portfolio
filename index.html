@@ -23,17 +23,36 @@
     <p>I’m Derrick Owusu-Ansah, a certified project manager (PMP®) and MERL specialist in Accra, Ghana. MERL means monitoring, evaluation, research and learning.</p>
     <p class="go"><a class="btn" href="#work">See my projects</a><a class="btn line" href="#contact">Get in touch</a></p>
   </div>
-  <div class="map" id="heat">
-    <img id="h-img" src="./images/lst-2025.webp" width="900" height="988" alt="Kumasi surface temperature map, 2025">
-    <div class="read">
-      <p class="big"><output id="h-risk" for="h-year">79.8%</output></p>
-      <p>of Kumasi was in the high heat-risk class in <b id="h-y">2025</b></p>
-      <label for="h-year">Move through the years</label>
-      <input type="range" id="h-year" min="0" max="2" step="1" value="2" aria-valuetext="2025">
-      <p class="ticks" aria-hidden="true"><span>2003</span><span>2015</span><span>2025</span></p>
-      <p class="ramp"><span>22 °C</span><i></i><span>48 °C</span></p>
-      <button type="button" class="text" data-open="heat">From my 2026 research paper</button>
+  <div class="show" id="show" role="group" aria-roledescription="carousel" aria-label="What I do, with examples">
+    <div class="slides" id="slides">
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4, Manage programmes">
+        <div class="vis plan" role="img" aria-label="Project schedule. Equipment arrives six weeks late, which moves the end from week 52 to week 58. The grant closes in week 56."><p><span>Start-up</span><s><u style="left:0.0%;width:6.67%"></u><i class=late style="left:0.0%;width:6.67%"></i></s></p><p><span>Consultation</span><s><u style="left:6.67%;width:6.67%"></u><i style="left:6.67%;width:6.67%"></i></s></p><p><span>Renovate centres</span><s><u style="left:6.67%;width:20.0%"></u><i style="left:6.67%;width:20.0%"></i></s></p><p><span>Ship equipment</span><s><u style="left:6.67%;width:23.33%"></u><i class=late style="left:6.67%;width:33.33%"></i></s></p><p><span>Install equipment</span><s><u style="left:30.0%;width:5.0%"></u><i class=late style="left:40.0%;width:5.0%"></i></s></p><p><span>Prepare trainers</span><s><u style="left:13.33%;width:13.33%"></u><i style="left:13.33%;width:13.33%"></i></s></p><p><span>Enrol students</span><s><u style="left:13.33%;width:6.67%"></u><i style="left:13.33%;width:6.67%"></i></s></p><p><span>Deliver training</span><s><u style="left:35.0%;width:33.33%"></u><i class=late style="left:45.0%;width:33.33%"></i></s></p><p><span>Work placements</span><s><u style="left:68.33%;width:11.67%"></u><i class=late style="left:78.33%;width:11.67%"></i></s></p><p><span>Close-out</span><s><u style="left:80.0%;width:6.67%"></u><i class=late style="left:90.0%;width:6.67%"></i></s></p><div class="axis2"><span style="left:0">Week 0</span><span class="end" style="left:93.33%">Grant closes, week 56</span></div><b class="line" style="--x:0.9333"></b><div class="legend"><span><i class="late"></i>Moves the end date</span><span><i></i>Other work</span><span><u></u>Original plan</span></div></div>
+        <div class="say"><h2>Manage programmes</h2><p class="big">6 weeks late</p><p>One late delivery pushes this project two weeks past its grant deadline. See what I would do about it.</p><p class="tag">Sample data</p><a class="text" href="./project-delay-simulator/index.html">Try the example</a></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4, Plan and win funding">
+        <div class="vis toc" role="img" aria-label="Theory of change for a youth skills programme. Three outputs lead to three outcomes, which lead to one goal.">
+          <div class="goal"><small>Goal</small>Young people earn a decent living and have a say</div>
+          <div><small>Outcomes</small><b>Graduates in decent work</b><b>Practical skills and confidence</b><b>A say in how centres are run</b></div>
+          <div><small>Outputs</small><b>Good-quality training completed</b><b>Trainers and employers ready</b><b>Youth councils working</b></div>
+        </div>
+        <div class="say"><h2>Plan and win funding</h2><p class="big">20 indicators</p><p>Each one tracks a step in this plan, so a funder can see how the money leads to results.</p><p class="tag">Sample data</p><a class="text" href="./youth-mel-system/index.html">See the full system</a></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4, Monitor and evaluate">
+        <div class="vis dist" role="img" aria-label="Enrolment against target in 12 districts. Kapok reported 61 percent, but reaches 100 percent after adjusting for missing reports."><p><span>Palm</span><s><u style="width:97.3%"></u><i style="width:97.3%"></i></s><em>107%</em></p><p><span>Acacia</span><s><u style="width:92.7%"></u><i style="width:92.7%"></i></s><em>102%</em></p><p><span>Cocoa</span><s><u style="width:89.1%"></u><i style="width:89.1%"></i></s><em>98%</em></p><p><span>Shea</span><s><u style="width:90.0%"></u><i style="width:87.3%"></i></s><em>96%</em></p><p><span>Delta</span><s><u style="width:87.3%"></u><i style="width:87.3%"></i></s><em>96%</em></p><p><span>Baobab</span><s><u style="width:88.2%"></u><i style="width:85.5%"></i></s><em>94%</em></p><p><span>Mahogany</span><s><u style="width:90.9%"></u><i style="width:85.5%"></i></s><em>94%</em></p><p><span>Harmattan</span><s><u style="width:90.0%"></u><i style="width:84.5%"></i></s><em>93%</em></p><p><span>Coral</span><s><u style="width:90.0%"></u><i style="width:82.7%"></i></s><em>91%</em></p><p><span>Lagoon</span><s><u style="width:89.1%"></u><i style="width:81.8%"></i></s><em>90%</em></p><p><span>Odum</span><s><u style="width:79.1%"></u><i style="width:74.5%"></i></s><em>82%</em></p><p class=hot><span>Kapok</span><s><u style="width:90.9%"></u><i style="width:55.5%"></i></s><em>61%</em></p><div class="legend"><span><i></i>Reported, % of target</span><span><u></u>Adjusted for missing reports</span></div></div>
+        <div class="say"><h2>Monitor and evaluate</h2><p class="big">61% or 100%?</p><p>Kapok district looks like it is failing. In fact, 14 of its reports are missing.</p><p class="tag">Sample data</p><a class="text" href="./dhis2-case-study/index.html">See the DHIS2 example</a></div>
+      </div>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4, Map and visualise evidence" id="heat">
+        <img class="vis" id="h-img" src="./images/lst-2025.webp" width="900" height="988" alt="Kumasi surface temperature map, 2025">
+        <div class="say read"><h2>Map and visualise evidence</h2><p class="big"><output id="h-risk" for="h-year">79.8%</output></p>
+          <p>of Kumasi was in the high heat-risk class in <b id="h-y">2025</b></p>
+          <label for="h-year">Move through the years</label>
+          <input type="range" id="h-year" min="0" max="2" step="1" value="2" aria-valuetext="2025">
+          <p class="ticks" aria-hidden="true"><span>2003</span><span>2015</span><span>2025</span></p>
+          <p class="ramp"><span>22 °C</span><i></i><span>48 °C</span></p>
+          <button type="button" class="text" data-open="heat">From my 2026 research paper</button></div>
+      </div>
     </div>
+    <div class="ctrl"><button type="button" id="s-prev" aria-label="Previous slide">←</button><span id="s-dots"></span><button type="button" id="s-next" aria-label="Next slide">→</button><button type="button" id="s-play">Pause</button></div>
   </div>
 </section>
 <section class="facts" aria-label="Key facts">

@@ -30,6 +30,23 @@ const show=c=>{
 $('filters').innerHTML=['All','Programmes','Maps','Monitoring','Dashboards','Planning'].map(c=>`<button type="button" data-c="${c}">${c} (${c==='All'?work.length:work.filter(w=>w.c===c).length})</button>`).join('');
 $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)});
 
+// Opening panel: turns every 9 seconds, and stops for good once a visitor uses it.
+{
+const box=$('show'),sl=[...document.querySelectorAll('.slide')];let n=0,on=!matchMedia('(prefers-reduced-motion:reduce)').matches,hold=false,seen=true;
+$('s-dots').innerHTML=sl.map((s,i)=>`<button type="button" aria-label="Show slide ${s.getAttribute('aria-label')}"><i></i></button>`).join('');
+const dots=[...$('s-dots').children];
+const go=i=>{n=(i+sl.length)%sl.length;sl.forEach((s,k)=>{s.classList.toggle('on',k===n);s.inert=k!==n});dots.forEach((d,k)=>d.setAttribute('aria-current',k===n))};
+const play=v=>{on=v;$('s-play').textContent=v?'Pause':'Play';$('slides').setAttribute('aria-live',v?'off':'polite')};
+$('s-prev').onclick=()=>{play(false);go(n-1)};$('s-next').onclick=()=>{play(false);go(n+1)};
+dots.forEach((d,i)=>d.onclick=()=>{play(false);go(i)});
+$('s-play').onclick=()=>play(!on);
+$('slides').addEventListener('pointerdown',()=>play(false));$('slides').addEventListener('input',()=>play(false));$('slides').addEventListener('focusin',()=>play(false));
+box.addEventListener('mouseenter',()=>hold=true);box.addEventListener('mouseleave',()=>hold=false);
+new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(box);
+let t=0;setInterval(()=>{if(!on||hold||!seen||document.hidden)return;if(++t>=9){t=0;go(n+1)}},1000);
+go(0);play(on);
+}
+
 $('serv').innerHTML=[
 ['Manage programmes','Workplans, budgets, teams, partners and donor reports, from start-up to close-out.','Programmes','See programmes I managed'],
 ['Plan and win funding','Theories of change, logframes, budgets and proposals that funders can follow.','Planning','See planning tools'],
