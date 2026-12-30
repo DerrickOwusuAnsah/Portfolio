@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DHIS2 sample case study | Derrick Owusu-Ansah</title>
+<meta name="description" content="A DHIS2 demonstration with sample data: report completeness, district indicators and data checks for a fictional youth skills programme.">
+<style>
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(./fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(./fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(./fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(./fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--pink:#ff3258;--white:#f0e9f2;--text:#d6d3d8;--quiet:#aaa4ae;--line:#38343a;--card:#111012;--blue:#338ced}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#000;color:var(--text);font:17px/1.6 "Hanken Grotesk",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,sans-serif;font-weight:400;line-height:1.2;color:var(--white);text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.2vw,3.7rem);line-height:1.08;max-width:19ch}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:28px}
+h2::after{content:"";display:block;width:80px;height:2px;margin-top:14px;background:var(--pink)}
+h3{font-size:1.35rem;font-weight:500}
+a{color:var(--white)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.row{width:100%;max-width:1220px;margin:0 auto;padding-inline:20px}
+section{padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--line)}
+header{padding:20px 0 44px}
+.back{display:inline-block;padding:10px 0;margin-bottom:24px;font-family:Jost,sans-serif;text-decoration:none}
+.back:hover{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:6px}
+.tag{display:inline-block;padding:2px 12px;margin-bottom:16px;border-radius:99px;background:#2b272d;font-size:.94rem}
+header p{max-width:66ch;margin-top:18px}
+.lead{font:400 clamp(1.2rem,2.2vw,1.55rem)/1.4 Jost,sans-serif;color:var(--white)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:20px}
+.pick label{color:var(--white);font-weight:600}
+select{min-height:46px;max-width:100%;padding:8px 14px;border:1px solid var(--pink);background:#000;color:var(--white);font:16px "Hanken Grotesk",sans-serif}
+.explore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px}
+.explore h3{margin-bottom:12px}
+svg{display:block;width:100%}
+#map path{stroke:#111012;stroke-width:2.5;cursor:pointer;vector-effect:non-scaling-stroke}
+#map path.on{stroke:#fff;stroke-width:3}
+#map text{font:600 13px "Hanken Grotesk",sans-serif;text-anchor:middle;pointer-events:none}
+.key{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.9rem;color:var(--quiet)}
+.key i{flex:0 1 160px;height:10px;border-radius:5px;background:linear-gradient(90deg,#12355c,#338ced,#c4defb)}
+.bar{display:grid;grid-template-columns:86px minmax(0,1fr) 52px;align-items:center;gap:10px;width:100%;min-height:32px;padding:0 6px;border:0;border-radius:6px;background:none;color:var(--text);font:inherit;font-size:.96rem;text-align:left;cursor:pointer}
+.bar:hover{background:#1d1b1f}
+.bar[aria-pressed=true]{background:#2b272d;color:var(--white);font-weight:600}
+.bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:var(--blue)}
+.bar b{font-weight:inherit;text-align:right;font-variant-numeric:tabular-nums}
+.detail{margin-top:20px}
+.detail>p{max-width:75ch;margin:4px 0 14px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:.92rem;margin-bottom:6px}
+.lg span::before{content:"";display:inline-block;width:22px;margin-right:8px;vertical-align:middle;border-top:2px solid var(--blue)}
+.lg span+span::before{border-top:2px dashed #aaa4ae}
+#line{height:220px;touch-action:pan-y}
+#line text{fill:#aaa4ae;font:13px "Hanken Grotesk",sans-serif}
+.plot{position:relative}
+#tip{position:absolute;top:0;padding:8px 12px;border-radius:8px;background:#2b272d;color:var(--white);font-size:.88rem;line-height:1.45;white-space:nowrap;pointer-events:none}
+.reps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:6px 0 0 36px}
+.reps span{padding:5px 0;border-radius:4px;background:#2b272d;font-size:.85rem;text-align:center;font-variant-numeric:tabular-nums}
+.reps .miss{background:#e76624;color:#000;font-weight:600}
+.note{font-size:.92rem;color:var(--quiet);margin-top:10px}
+details{margin-top:20px;border-top:1px solid var(--line)}
+summary{padding:13px 0;color:var(--white);font-weight:600;cursor:pointer}
+summary::marker{color:var(--pink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.94rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}
+th{color:var(--white);font-weight:600;line-height:1.3}
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.finds>div{border-top:1px solid var(--line);padding-top:18px}
+.fig{display:block;font:400 2.5rem/1.1 Jost,sans-serif;color:var(--white);margin-bottom:8px}
+.finds p{margin-top:8px;max-width:60ch}
+.steps{display:grid;gap:44px}
+.step{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px 36px;align-items:start}
+.step p{margin-top:8px}
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+ul.plain{list-style:none;max-width:78ch}
+ul.plain li{padding:12px 0;border-top:1px solid var(--line)}
+footer{padding:36px 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 24px;border:1px solid var(--pink);font-family:Jost,sans-serif;text-decoration:none}
+.btn:hover{background:#ff325833}
+@media(max-width:820px){.explore,.finds,.step{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#map text{font-size:17px}.panel{padding:14px}.bar{min-height:44px}.reps{margin-left:0}.reps span{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="row">
+  <a class="back" href="../index.html#work">&larr; Derrick Owusu-Ansah, all projects</a><br>
+  <span class="tag">Sample data</span>
+  <h1>Check the reports before you judge the district</h1>
+  <p class="lead">Kapok district looks like the worst performer, at 61% of its enrolment target. Adjust for the 14 reports it never sent, and it is at 100%.</p>
+  <p>This DHIS2 demonstration tracks a youth skills programme across 12 districts and 36 training centres for 2025. The programme, districts and figures are all fictional, and this is not client work.</p>
+</div></header>
+<main>
+<section style="border:0;padding-top:0"><div class="row">
+  <div class="pick"><label for="measure">Show</label><select id="measure"></select></div>
+  <div class="explore">
+    <div class="panel"><h3>District map</h3><svg id="map" role="img" aria-label="Map of 12 fictional districts shaded by the chosen measure. The bar list beside it has the same values."></svg><div class="key"><span id="lo"></span><i></i><span id="hi"></span></div></div>
+    <div class="panel"><h3 id="barh"></h3><div id="bars"></div><p class="note" id="avg"></p></div>
+  </div>
+  <div class="panel detail">
+    <h3 id="dh"></h3><p id="dp" aria-live="polite"></p>
+    <div class="lg"><span>Youth enrolled</span><span>Target</span></div>
+    <div class="plot"><svg id="line" tabindex="0" role="img" aria-label="Monthly enrolment and target. Use the left and right arrow keys to read each month."></svg><div id="tip" hidden></div></div>
+    <p class="note">Centre reports received each month, out of 3</p>
+    <div class="reps" id="reps"></div>
+  </div>
+  <details><summary>See all districts in a table</summary><div class="scroll panel"><table id="tab"></table></div></details>
+</div></section>
+
+<section><div class="row">
+  <h2>What the data shows</h2>
+  <div class="finds">
+    <div><span class="fig">61% to 100%</span><h3>Kapok has a reporting gap, not an enrolment gap</h3><p>Kapok sent 22 of 36 expected reports. Its first follow-up is with the centres that stopped reporting, before anyone cuts its budget or changes its plan.</p></div>
+    <div><span class="fig">87%</span><h3>Odum's shortfall remains after the adjustment</h3><p>Odum sent 34 of 36 reports, so missing data explains little. After the adjustment it is the district furthest below target, so its recruitment needs a closer look.</p></div>
+    <div><span class="fig">90% finish, 37% in work</span><h3>Delta trains well but jobs do not follow</h3><p>Delta has the highest completion rate and the lowest in-work rate three months later. That points to employer links and course choice as the first things to check.</p></div>
+    <div><span class="fig">31%</span><h3>Young women are missing in Harmattan</h3><p>Women are 31% of enrolment in Harmattan and 47% across the programme. The programme-wide figure hides this until it is split by district.</p></div>
+  </div>
+</div></section>
+
+<section><div class="row">
+  <h2>How it works in DHIS2</h2>
+  <div class="steps">
+    <div class="step"><div><h3>One monthly form per centre</h3><p>Each centre reports enrolment, completion and work after training. Most figures are split by sex, so gaps show up without a separate survey.</p></div><div class="shot"><img src="./images/dhis2-entry.webp" width="1390" height="970" loading="lazy" alt="DHIS2 data entry form for Mahogany Centre 2, June 2025, with enrolment, completion and work after training split by sex"></div></div>
+    <div class="step"><div><h3>Checks that catch impossible numbers</h3><p>Three rules compare related figures. They flagged three reports, including Mahogany Centre 2, where 38 youth completed a course that only 30 were due to finish.</p></div><div class="shot"><img src="./images/dhis2-validation.webp" width="1800" height="640" loading="lazy" alt="DHIS2 validation results listing three flagged reports: Acacia Centre 3, Mahogany Centre 2 and Coral Centre 1"></div></div>
+    <div class="step"><div><h3>A dashboard that shows gaps beside results</h3><p>Enrolment against target appears before and after the adjustment, next to a month-by-month grid of reports received.</p></div><div class="shot"><img src="./images/dhis2-dashboard.webp" width="1800" height="1386" loading="lazy" alt="DHIS2 dashboard with headline figures, enrolment against target by district, a map of in-work rates and a grid of reports received"></div></div>
+  </div>
+</div></section>
+
+<section><div class="row">
+  <h2>How to read these numbers</h2>
+  <ul class="plain">
+    <li>The data was generated for this demonstration, with the patterns above built in. It says nothing about any real place or programme.</li>
+    <li>The adjusted figure assumes centres that did not report enrolled youth at the same rate, against target, as those that did. It is a prompt to follow up, not a replacement for the missing reports.</li>
+    <li>The in-work rate covers graduates reached at three months. Those who could not be reached may have different results.</li>
+    <li>The three flagged reports are left uncorrected in the figures, as they would be until the centres confirm the right numbers.</li>
+    <li>The system was set up in a private DHIS2 test server, version 42. The charts at the top of this page redraw figures exported from it.</li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="row"><a class="btn" href="../index.html#work">&larr; Back to all projects</a></div></footer>
+<script>
+{
+const DATA={"sum":{"Acacia":{"I_COM":84,"I_WRK":58,"I_FEM":47,"I_TGT":102,"I_ADJ":102,"ENR":970,"TGT":953,"RR":100,"RT":100,"ACT":36,"EXP":36},"Baobab":{"I_COM":82,"I_WRK":60,"I_FEM":48,"I_TGT":94,"I_ADJ":97,"TGT":976,"ENR":918,"RR":97,"RT":97,"ACT":35,"EXP":36},"Cocoa":{"I_COM":86,"I_WRK":64,"I_FEM":48,"I_TGT":98,"I_ADJ":98,"TGT":849,"ENR":834,"RR":100,"RT":94,"ACT":36,"EXP":36},"Coral":{"I_COM":80,"I_WRK":61,"I_FEM":58,"I_TGT":91,"I_ADJ":99,"ENR":852,"TGT":941,"RR":92,"RT":92,"ACT":33,"EXP":36},"Delta":{"I_COM":90,"I_WRK":37,"I_FEM":47,"I_TGT":96,"I_ADJ":96,"ENR":908,"TGT":941,"RR":100,"RT":92,"ACT":36,"EXP":36},"Harmattan":{"I_COM":81,"I_WRK":59,"I_FEM":31,"I_TGT":93,"I_ADJ":99,"ENR":898,"TGT":963,"RR":94,"RT":92,"ACT":34,"EXP":36},"Kapok":{"I_COM":83,"I_WRK":60,"I_FEM":49,"I_TGT":61,"I_ADJ":100,"ENR":564,"TGT":919,"RR":61,"RT":44,"ACT":22,"EXP":36},"Lagoon":{"I_COM":85,"I_WRK":59,"I_FEM":49,"I_TGT":90,"I_ADJ":98,"ENR":947,"TGT":1057,"RR":92,"RT":42,"ACT":33,"EXP":36},"Mahogany":{"I_COM":86,"I_WRK":58,"I_FEM":50,"I_TGT":94,"I_ADJ":100,"ENR":1093,"TGT":1161,"RR":94,"RT":89,"ACT":34,"EXP":36},"Odum":{"I_COM":81,"I_WRK":57,"I_FEM":45,"I_TGT":82,"I_ADJ":87,"TGT":1127,"ENR":925,"RR":94,"RT":92,"ACT":34,"EXP":36},"Palm":{"I_COM":81,"I_WRK":69,"I_FEM":50,"I_TGT":107,"I_ADJ":107,"TGT":1033,"ENR":1104,"RR":100,"RT":94,"ACT":36,"EXP":36},"Sample Programme":{"I_COM":83,"I_WRK":58,"I_FEM":47,"I_TGT":92,"I_ADJ":98,"TGT":11896,"ENR":10949,"RR":94,"RT":84,"ACT":404,"EXP":432},"Shea":{"I_COM":75,"I_WRK":51,"I_FEM":45,"I_TGT":96,"I_ADJ":99,"ENR":936,"TGT":976,"RR":97,"RT":78,"ACT":35,"EXP":36}},"mon":{"Mahogany":{"e":[77,105,100,101,91,88,86,83,74,114,96,78],"t":[108,111,99,93,96,90,84,91,108,107,96,78],"a":[2,3,3,3,3,3,3,3,2,3,3,3]},"Acacia":{"t":[89,90,81,78,79,73,69,75,89,87,79,64],"e":[79,96,82,86,78,73,64,80,96,86,80,70],"a":[3,3,3,3,3,3,3,3,3,3,3,3]},"Odum":{"t":[105,107,96,91,93,87,82,88,105,104,93,76],"e":[90,88,95,80,80,43,69,75,83,63,84,75],"a":[3,3,3,3,3,2,3,3,3,2,3,3]},"Lagoon":{"e":[89,103,92,78,81,79,50,47,102,100,57,69],"t":[99,100,90,86,87,81,77,83,99,97,87,71],"a":[3,3,3,3,3,3,2,2,3,3,2,3]},"Shea":{"t":[91,93,83,79,81,75,71,76,91,90,81,65],"e":[88,93,82,72,55,73,66,74,94,85,81,73],"a":[3,3,3,3,2,3,3,3,3,3,3,3]},"Coral":{"e":[84,27,84,79,79,72,67,69,84,83,79,45],"t":[88,89,80,77,78,72,68,74,88,86,78,63],"a":[3,1,3,3,3,3,3,3,3,3,3,2]},"Palm":{"t":[96,99,88,83,86,80,74,81,96,95,86,69],"e":[101,101,88,94,98,88,75,97,103,102,88,69],"a":[3,3,3,3,3,3,3,3,3,3,3,3]},"Kapok":{"t":[85,88,78,74,77,71,67,71,85,85,77,61],"e":[93,86,75,39,53,52,46,25,26,27,23,19],"a":[3,3,3,2,2,2,2,1,1,1,1,1]},"Harmattan":{"e":[91,89,85,80,81,66,73,48,89,58,78,60],"t":[91,92,82,78,79,73,70,76,91,88,79,64],"a":[3,3,3,3,3,3,3,2,3,2,3,3]},"Baobab":{"t":[91,93,83,79,81,75,71,76,91,90,81,65],"e":[95,63,78,74,76,67,71,74,94,87,83,56],"a":[3,2,3,3,3,3,3,3,3,3,3,3]},"Delta":{"e":[78,92,83,75,73,66,68,70,91,85,66,61],"t":[88,90,80,76,78,72,68,73,88,87,78,63],"a":[3,3,3,3,3,3,3,3,3,3,3,3]},"Cocoa":{"e":[73,81,72,66,70,60,56,60,86,88,68,54],"t":[79,81,72,69,71,65,61,66,79,78,71,57],"a":[3,3,3,3,3,3,3,3,3,3,3,3]}},"geo":{"Acacia":[[-0.077,2.71],[-0.024,2.73],[0.03,2.729],[0.086,2.727],[0.141,2.738],[0.196,2.731],[0.252,2.708],[0.304,2.715],[0.358,2.721],[0.416,2.736],[0.466,2.76],[0.517,2.778],[0.565,2.792],[0.624,2.812],[0.681,2.805],[0.739,2.819],[0.796,2.824],[0.78,2.754],[0.75,2.686],[0.741,2.623],[0.76,2.557],[0.737,2.492],[0.742,2.424],[0.707,2.356],[0.705,2.281],[0.71,2.212],[0.732,2.148],[0.742,2.075],[0.751,2.004],[0.736,1.935],[0.754,1.865],[0.776,1.798],[0.811,1.736],[0.77,1.751],[0.72,1.777],[0.672,1.79],[0.625,1.78],[0.576,1.76],[0.535,1.742],[0.486,1.734],[0.439,1.739],[0.39,1.757],[0.346,1.764],[0.299,1.748],[0.251,1.75],[0.205,1.767],[0.161,1.762],[0.113,1.745],[0.066,1.729],[0.053,1.791],[0.059,1.853],[0.061,1.915],[0.049,1.98],[0.052,2.041],[0.088,2.105],[0.108,2.168],[0.119,2.232],[0.076,2.304],[0.063,2.383],[0.001,2.446],[-0.033,2.496],[-0.053,2.551],[-0.068,2.599],[-0.064,2.654],[-0.077,2.71]],"Baobab":[[0.796,2.824],[0.879,2.863],[0.965,2.887],[1.023,2.935],[1.106,2.986],[1.177,2.983],[1.254,2.959],[1.325,2.966],[1.403,2.992],[1.48,3.026],[1.557,3.029],[1.646,3.067],[1.728,3.074],[1.808,3.075],[1.89,3.044],[1.975,3.022],[2.056,3.029],[2.049,2.952],[2.061,2.875],[2.084,2.803],[2.09,2.73],[2.103,2.658],[2.084,2.586],[2.116,2.514],[2.124,2.443],[2.115,2.376],[2.093,2.301],[2.08,2.231],[2.078,2.159],[2.071,2.084],[2.072,2.01],[2.035,1.931],[2.034,1.859],[1.947,1.833],[1.88,1.782],[1.802,1.768],[1.728,1.757],[1.652,1.772],[1.578,1.787],[1.501,1.809],[1.422,1.808],[1.345,1.792],[1.264,1.776],[1.187,1.789],[1.109,1.782],[1.038,1.768],[0.965,1.754],[0.888,1.753],[0.811,1.736],[0.776,1.798],[0.754,1.865],[0.736,1.935],[0.751,2.004],[0.742,2.075],[0.732,2.148],[0.71,2.212],[0.705,2.281],[0.707,2.356],[0.742,2.424],[0.737,2.492],[0.76,2.557],[0.741,2.623],[0.75,2.686],[0.78,2.754],[0.796,2.824]],"Harmattan":[[2.056,3.029],[2.091,2.994],[2.142,2.963],[2.182,2.941],[2.224,2.917],[2.28,2.898],[2.336,2.873],[2.382,2.83],[2.422,2.808],[2.478,2.808],[2.535,2.813],[2.587,2.802],[2.644,2.783],[2.684,2.743],[2.734,2.718],[2.788,2.695],[2.844,2.697],[2.832,2.658],[2.805,2.616],[2.799,2.572],[2.803,2.528],[2.792,2.488],[2.795,2.447],[2.795,2.408],[2.805,2.366],[2.82,2.329],[2.842,2.294],[2.86,2.244],[2.902,2.198],[2.898,2.155],[2.908,2.112],[2.901,2.069],[2.916,2.026],[2.858,2.017],[2.802,2.036],[2.746,2.043],[2.689,2.041],[2.631,2.059],[2.574,2.055],[2.52,2.027],[2.459,2.017],[2.397,1.992],[2.341,1.971],[2.283,1.954],[2.236,1.915],[2.185,1.911],[2.133,1.885],[2.083,1.883],[2.034,1.859],[2.035,1.931],[2.072,2.01],[2.071,2.084],[2.078,2.159],[2.08,2.231],[2.093,2.301],[2.115,2.376],[2.124,2.443],[2.116,2.514],[2.084,2.586],[2.103,2.658],[2.09,2.73],[2.084,2.803],[2.061,2.875],[2.049,2.952],[2.056,3.029]],"Shea":[[2.844,2.697],[2.909,2.679],[2.974,2.685],[3.045,2.645],[3.124,2.618],[3.204,2.612],[3.276,2.568],[3.352,2.573],[3.429,2.579],[3.502,2.555],[3.572,2.555],[3.642,2.577],[3.715,2.566],[3.792,2.56],[3.869,2.592],[3.946,2.653],[4.021,2.675],[4.003,2.625],[3.983,2.569],[3.978,2.513],[3.982,2.457],[4.005,2.405],[4.008,2.35],[4.012,2.296],[3.998,2.24],[3.946,2.171],[3.925,2.11],[3.891,2.064],[3.87,2.012],[3.881,1.955],[3.865,1.896],[3.849,1.837],[3.806,1.782],[3.749,1.792],[3.688,1.804],[3.63,1.799],[3.57,1.776],[3.514,1.806],[3.45,1.818],[3.398,1.829],[3.343,1.841],[3.293,1.878],[3.223,1.921],[3.167,1.956],[3.114,1.966],[3.065,1.964],[3.018,1.979],[2.972,2.011],[2.916,2.026],[2.901,2.069],[2.908,2.112],[2.898,2.155],[2.902,2.198],[2.86,2.244],[2.842,2.294],[2.82,2.329],[2.805,2.366],[2.795,2.408],[2.795,2.447],[2.792,2.488],[2.803,2.528],[2.799,2.572],[2.805,2.616],[2.832,2.658],[2.844,2.697]],"Cocoa":[[0.066,1.729],[0.113,1.745],[0.161,1.762],[0.205,1.767],[0.251,1.75],[0.299,1.748],[0.346,1.764],[0.39,1.757],[0.439,1.739],[0.486,1.734],[0.535,1.742],[0.576,1.76],[0.625,1.78],[0.672,1.79],[0.72,1.777],[0.77,1.751],[0.811,1.736],[0.806,1.694],[0.798,1.649],[0.809,1.605],[0.809,1.561],[0.811,1.519],[0.819,1.477],[0.818,1.433],[0.836,1.392],[0.87,1.348],[0.888,1.311],[0.908,1.264],[0.939,1.224],[0.953,1.189],[0.949,1.152],[0.965,1.114],[0.967,1.081],[0.917,1.055],[0.869,1.036],[0.817,1.027],[0.758,1.013],[0.689,0.966],[0.628,0.949],[0.562,0.932],[0.508,0.895],[0.444,0.891],[0.381,0.908],[0.32,0.944],[0.262,0.951],[0.203,0.96],[0.144,0.944],[0.085,0.922],[0.016,0.896],[0.032,0.943],[0.06,1.001],[0.08,1.049],[0.077,1.101],[0.074,1.152],[0.081,1.203],[0.098,1.254],[0.089,1.307],[0.083,1.359],[0.095,1.411],[0.087,1.464],[0.095,1.517],[0.099,1.571],[0.08,1.621],[0.072,1.674],[0.066,1.729]],"Kapok":[[0.811,1.736],[0.888,1.753],[0.965,1.754],[1.038,1.768],[1.109,1.782],[1.187,1.789],[1.264,1.776],[1.345,1.792],[1.422,1.808],[1.501,1.809],[1.578,1.787],[1.652,1.772],[1.728,1.757],[1.802,1.768],[1.88,1.782],[1.947,1.833],[2.034,1.859],[2.041,1.792],[2.056,1.72],[2.072,1.657],[2.067,1.591],[2.05,1.521],[2.061,1.452],[2.026,1.391],[1.989,1.323],[2.036,1.264],[2.086,1.203],[2.107,1.136],[2.163,1.059],[2.17,0.989],[2.166,0.919],[2.173,0.841],[2.21,0.769],[2.123,0.819],[2.05,0.863],[1.977,0.875],[1.908,0.886],[1.851,0.92],[1.783,0.953],[1.711,1.024],[1.614,1.076],[1.532,1.073],[1.452,1.071],[1.37,1.1],[1.29,1.145],[1.204,1.137],[1.122,1.1],[1.042,1.101],[0.967,1.081],[0.965,1.114],[0.949,1.152],[0.953,1.189],[0.939,1.224],[0.908,1.264],[0.888,1.311],[0.87,1.348],[0.836,1.392],[0.818,1.433],[0.819,1.477],[0.811,1.519],[0.809,1.561],[0.809,1.605],[0.798,1.649],[0.806,1.694],[0.811,1.736]],"Mahogany":[[2.034,1.859],[2.083,1.883],[2.133,1.885],[2.185,1.911],[2.236,1.915],[2.283,1.954],[2.341,1.971],[2.397,1.992],[2.459,2.017],[2.52,2.027],[2.574,2.055],[2.631,2.059],[2.689,2.041],[2.746,2.043],[2.802,2.036],[2.858,2.017],[2.916,2.026],[2.901,1.96],[2.893,1.897],[2.884,1.828],[2.868,1.766],[2.891,1.702],[2.883,1.636],[2.917,1.571],[2.925,1.507],[2.917,1.442],[2.922,1.378],[2.889,1.312],[2.856,1.241],[2.86,1.177],[2.852,1.111],[2.847,1.046],[2.86,0.983],[2.821,0.965],[2.781,0.964],[2.736,0.944],[2.696,0.935],[2.659,0.901],[2.62,0.887],[2.574,0.866],[2.534,0.856],[2.495,0.844],[2.456,0.834],[2.416,0.823],[2.376,0.828],[2.343,0.816],[2.299,0.785],[2.252,0.776],[2.21,0.769],[2.173,0.841],[2.166,0.919],[2.17,0.989],[2.163,1.059],[2.107,1.136],[2.086,1.203],[2.036,1.264],[1.989,1.323],[2.026,1.391],[2.061,1.452],[2.05,1.521],[2.067,1.591],[2.072,1.657],[2.056,1.72],[2.041,1.792],[2.034,1.859]],"Odum":[[2.916,2.026],[2.972,2.011],[3.018,1.979],[3.065,1.964],[3.114,1.966],[3.167,1.956],[3.223,1.921],[3.293,1.878],[3.343,1.841],[3.398,1.829],[3.45,1.818],[3.514,1.806],[3.57,1.776],[3.63,1.799],[3.688,1.804],[3.749,1.792],[3.806,1.782],[3.796,1.725],[3.78,1.668],[3.785,1.613],[3.776,1.558],[3.798,1.506],[3.826,1.459],[3.853,1.399],[3.851,1.345],[3.883,1.301],[3.896,1.255],[3.95,1.206],[3.99,1.141],[4.002,1.089],[4.014,1.032],[4.055,0.982],[4.079,0.921],[4.0,0.924],[3.923,0.939],[3.844,0.997],[3.783,1.029],[3.706,1.054],[3.627,1.063],[3.549,1.05],[3.471,1.076],[3.396,1.059],[3.322,1.075],[3.247,1.063],[3.172,1.069],[3.093,1.025],[3.006,1.007],[2.934,1.013],[2.86,0.983],[2.847,1.046],[2.852,1.111],[2.86,1.177],[2.856,1.241],[2.889,1.312],[2.922,1.378],[2.917,1.442],[2.925,1.507],[2.917,1.571],[2.883,1.636],[2.891,1.702],[2.868,1.766],[2.884,1.828],[2.893,1.897],[2.901,1.96],[2.916,2.026]],"Coral":[[0.016,0.896],[0.085,0.922],[0.144,0.944],[0.203,0.96],[0.262,0.951],[0.32,0.944],[0.381,0.908],[0.444,0.891],[0.508,0.895],[0.562,0.932],[0.628,0.949],[0.689,0.966],[0.758,1.013],[0.817,1.027],[0.869,1.036],[0.917,1.055],[0.967,1.081],[0.952,0.999],[0.911,0.915],[0.881,0.836],[0.886,0.762],[0.853,0.684],[0.81,0.622],[0.767,0.554],[0.749,0.479],[0.742,0.406],[0.749,0.333],[0.758,0.255],[0.778,0.179],[0.801,0.106],[0.834,0.042],[0.843,-0.035],[0.835,-0.111],[0.769,-0.102],[0.703,-0.106],[0.64,-0.086],[0.574,-0.09],[0.509,-0.101],[0.443,-0.098],[0.376,-0.081],[0.308,-0.054],[0.244,-0.053],[0.183,-0.076],[0.122,-0.076],[0.06,-0.065],[-0.004,-0.041],[-0.069,0.002],[-0.132,0.007],[-0.195,0.003],[-0.173,0.062],[-0.121,0.13],[-0.115,0.179],[-0.088,0.234],[-0.036,0.281],[-0.008,0.333],[0.018,0.38],[0.025,0.428],[0.033,0.485],[0.035,0.542],[0.004,0.601],[-0.009,0.663],[-0.021,0.72],[-0.018,0.778],[0.003,0.834],[0.016,0.896]],"Delta":[[0.967,1.081],[1.042,1.101],[1.122,1.1],[1.204,1.137],[1.29,1.145],[1.37,1.1],[1.452,1.071],[1.532,1.073],[1.614,1.076],[1.711,1.024],[1.783,0.953],[1.851,0.92],[1.908,0.886],[1.977,0.875],[2.05,0.863],[2.123,0.819],[2.21,0.769],[2.187,0.719],[2.167,0.677],[2.136,0.624],[2.134,0.569],[2.111,0.518],[2.112,0.465],[2.089,0.406],[2.074,0.348],[2.064,0.293],[2.076,0.238],[2.085,0.182],[2.076,0.127],[2.101,0.073],[2.1,0.013],[2.129,-0.042],[2.158,-0.084],[2.076,-0.091],[1.99,-0.07],[1.909,-0.052],[1.824,-0.055],[1.75,-0.022],[1.671,0.025],[1.584,0.036],[1.499,0.059],[1.409,0.01],[1.327,0.001],[1.241,-0.047],[1.179,-0.099],[1.097,-0.058],[1.006,-0.062],[0.917,-0.105],[0.835,-0.111],[0.843,-0.035],[0.834,0.042],[0.801,0.106],[0.778,0.179],[0.758,0.255],[0.749,0.333],[0.742,0.406],[0.749,0.479],[0.767,0.554],[0.81,0.622],[0.853,0.684],[0.886,0.762],[0.881,0.836],[0.911,0.915],[0.952,0.999],[0.967,1.081]],"Lagoon":[[2.21,0.769],[2.252,0.776],[2.299,0.785],[2.343,0.816],[2.376,0.828],[2.416,0.823],[2.456,0.834],[2.495,0.844],[2.534,0.856],[2.574,0.866],[2.62,0.887],[2.659,0.901],[2.696,0.935],[2.736,0.944],[2.781,0.964],[2.821,0.965],[2.86,0.983],[2.921,0.904],[2.962,0.841],[2.989,0.79],[3.022,0.728],[3.037,0.657],[3.071,0.59],[3.074,0.525],[3.075,0.46],[3.054,0.399],[3.061,0.338],[3.049,0.265],[3.018,0.203],[3.043,0.138],[3.062,0.072],[3.066,0.01],[3.061,-0.051],[3.006,-0.075],[2.948,-0.073],[2.887,-0.114],[2.839,-0.131],[2.783,-0.119],[2.726,-0.13],[2.665,-0.122],[2.607,-0.1],[2.549,-0.095],[2.494,-0.076],[2.439,-0.07],[2.384,-0.078],[2.328,-0.09],[2.272,-0.073],[2.214,-0.079],[2.158,-0.084],[2.129,-0.042],[2.1,0.013],[2.101,0.073],[2.076,0.127],[2.085,0.182],[2.076,0.238],[2.064,0.293],[2.074,0.348],[2.089,0.406],[2.112,0.465],[2.111,0.518],[2.134,0.569],[2.136,0.624],[2.167,0.677],[2.187,0.719],[2.21,0.769]],"Palm":[[2.86,0.983],[2.934,1.013],[3.006,1.007],[3.093,1.025],[3.172,1.069],[3.247,1.063],[3.322,1.075],[3.396,1.059],[3.471,1.076],[3.549,1.05],[3.627,1.063],[3.706,1.054],[3.783,1.029],[3.844,0.997],[3.923,0.939],[4.0,0.924],[4.079,0.921],[4.079,0.864],[4.079,0.807],[4.074,0.746],[4.042,0.688],[4.022,0.634],[4.019,0.576],[3.985,0.532],[3.962,0.474],[3.953,0.421],[3.934,0.362],[3.927,0.306],[3.939,0.251],[3.916,0.195],[3.913,0.145],[3.903,0.089],[3.918,0.034],[3.868,0.059],[3.823,0.063],[3.77,0.073],[3.711,0.11],[3.658,0.094],[3.606,0.087],[3.551,0.068],[3.498,0.077],[3.454,0.038],[3.395,0.015],[3.333,0.016],[3.272,-0.004],[3.218,-0.018],[3.171,-0.031],[3.115,-0.029],[3.061,-0.051],[3.066,0.01],[3.062,0.072],[3.043,0.138],[3.018,0.203],[3.049,0.265],[3.061,0.338],[3.054,0.399],[3.075,0.46],[3.074,0.525],[3.071,0.59],[3.037,0.657],[3.022,0.728],[2.989,0.79],[2.962,0.841],[2.921,0.904],[2.86,0.983]]}};
+const $=id=>document.getElementById(id), names=Object.keys(DATA.geo).sort(), all=DATA.sum['Sample Programme'];
+const mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const measures=[['I_TGT','Enrolment against target, as reported'],['I_ADJ','Enrolment against target, adjusted for missing reports'],['RR','Reports received'],['RT','Reports received on time'],['I_COM','Completion rate'],['I_WRK','In-work rate at 3 months'],['I_FEM','Young women as a share of enrolment']];
+let key='I_TGT', sel='Kapok';
+$('measure').innerHTML=measures.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');
+
+// map
+const pts=names.flatMap(n=>DATA.geo[n]), xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]);
+const x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys), k=520/(x1-x0);
+const X=x=>(x-x0)*k+6, Y=y=>(y1-y)*k+6;
+$('map').setAttribute('viewBox',`0 0 532 ${Math.ceil((y1-y0)*k+12)}`);
+const mid=n=>{let a=0,cx=0,cy=0;const g=DATA.geo[n];for(let i=0;i<g.length-1;i++){const [p,q]=[g[i],g[i+1]],c=p[0]*q[1]-q[0]*p[1];a+=c;cx+=(p[0]+q[0])*c;cy+=(p[1]+q[1])*c}return [X(cx/(3*a)),Y(cy/(3*a))]};
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const ramp=t=>t<.5?mix([18,53,92],[51,140,237],t*2):mix([51,140,237],[196,222,251],t*2-1);
+const lum=c=>{const f=c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*f[0]+.7152*f[1]+.0722*f[2]};
+
+function overview(){
+  const val=n=>DATA.sum[n][key], v=names.map(val), lo=Math.min(...v), hi=Math.max(...v), top=Math.max(100,hi);
+  const order=[...names].sort((a,b)=>val(a)-val(b)||a.localeCompare(b));
+  $('map').innerHTML=[...names].sort((a,b)=>(a===sel)-(b===sel)).map(n=>`<path data-n="${n}" class="${n===sel?'on':''}" fill="rgb(${ramp((val(n)-lo)/(hi-lo||1))})" d="M${DATA.geo[n].map(p=>X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('L')}Z"><title>${n}: ${val(n)}%</title></path>`).join('')
+    +names.map(n=>{const m=mid(n),ink=lum(ramp((val(n)-lo)/(hi-lo||1)))>.19?'#000':'#fff';return `<text x="${m[0]}" y="${m[1]}" fill="${ink}">${n}<tspan x="${m[0]}" dy="17">${val(n)}%</tspan></text>`}).join('');
+  $('lo').textContent=lo+'%';$('hi').textContent=hi+'%';
+  $('barh').textContent=measures.find(m=>m[0]===key)[1];
+  const had=document.activeElement?.dataset?.b;
+  $('bars').innerHTML=order.map(n=>`<button type="button" class="bar" data-b="${n}" aria-pressed="${n===sel}"><span>${n}</span><span><i style="width:${val(n)/top*100}%"></i></span><b>${val(n)}%</b></button>`).join('');
+  if(had)document.querySelector(`[data-b="${had}"]`).focus();
+  $('avg').textContent=`Programme overall: ${all[key]}%. Lowest first. Select a district to see its months below.`;
+}
+
+let hover=-1, geo={};
+function detail(){
+  const s=DATA.sum[sel], m=DATA.mon[sel];
+  $('dh').textContent=`${sel} district, month by month`;
+  $('dp').textContent=`${s.ENR.toLocaleString('en')} youth enrolled against a target of ${s.TGT.toLocaleString('en')} (${s.I_TGT}%). ${s.ACT} of ${s.EXP} reports received`+(s.ACT<s.EXP?`. Adjusted for the missing reports, enrolment is at ${s.I_ADJ}% of target.`:', so no adjustment is needed.');
+  $('reps').innerHTML=m.a.map((a,i)=>`<span class="${a<3?'miss':''}" aria-label="${mons[i]}: ${a} of 3 reports">${a}</span>`).join('');
+  line();
+}
+function line(){
+  const m=DATA.mon[sel], svg=$('line'), W=svg.clientWidth, H=220, phone=innerWidth<=560, L=36, B=28, T=12;
+  if(!W)return;
+  const step=50, max=Math.ceil(Math.max(...m.e,...m.t)/step)*step, col=(W-L)/12, x=i=>L+col*(i+.5), y=v=>T+(H-T-B)*(1-v/max);
+  geo={L,col,x,W};
+  let h='';
+  for(let v=0;v<=max;v+=step)h+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#38343a"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  h+=mons.map((n,i)=>phone&&i%2?'':`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${n}</text>`).join('');
+  const p=a=>a.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+  if(hover>=0)h+=`<line x1="${x(hover)}" x2="${x(hover)}" y1="${T}" y2="${H-B}" stroke="#aaa4ae"/>`;
+  h+=`<polyline points="${p(m.t)}" fill="none" stroke="#aaa4ae" stroke-width="1.5" stroke-dasharray="6 4"/><polyline points="${p(m.e)}" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const dot=hover>=0?hover:11;h+=`<circle cx="${x(dot)}" cy="${y(m.e[dot])}" r="5" fill="#338ced" stroke="#111012" stroke-width="2"/>`;
+  svg.innerHTML=h;
+  const t=$('tip');t.hidden=hover<0;
+  if(hover>=0){t.innerHTML=`<b>${mons[hover]} 2025</b><br>${m.e[hover]} enrolled, target ${m.t[hover]}<br>${m.a[hover]} of 3 reports received`;const w=t.offsetWidth;t.style.left=Math.max(0,Math.min(W-w,x(hover)<W/2?x(hover)+12:x(hover)-w-12))+'px'}
+}
+const pick=n=>{sel=n;hover=-1;overview();detail()};
+$('measure').addEventListener('change',e=>{key=e.target.value;overview()});
+$('map').addEventListener('click',e=>{const n=e.target.dataset.n;if(n)pick(n)});
+$('bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(b)pick(b.dataset.b)});
+const at=e=>{const r=$('line').getBoundingClientRect();hover=Math.max(0,Math.min(11,Math.floor((e.clientX-r.left-geo.L)/geo.col)));line()};
+$('line').addEventListener('pointermove',at);$('line').addEventListener('pointerdown',at);
+$('line').addEventListener('pointerleave',()=>{hover=-1;line()});$('line').addEventListener('blur',()=>{hover=-1;line()});
+$('line').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();hover=Math.max(0,Math.min(11,hover<0?(d>0?0:11):hover+d));line()}});
+const cols=[['ENR','Enrolled'],['TGT','Target'],['I_TGT','Against target','%'],['I_ADJ','Adjusted','%'],['RR','Reports received','%'],['RT','On time','%'],['I_COM','Completion','%'],['I_WRK','In work','%'],['I_FEM','Women','%']];
+$('tab').innerHTML=`<thead><tr><th>District</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr></thead><tbody>`+[...names,'Sample Programme'].map(n=>`<tr><td>${n==='Sample Programme'?'All':n}</td>${cols.map(c=>`<td>${DATA.sum[n][c[0]].toLocaleString('en')}${c[2]||''}</td>`).join('')}</tr>`).join('')+'</tbody>';
+overview();detail();
+new ResizeObserver(line).observe($('line'));
+}
+</script>
+</body>
+</html>

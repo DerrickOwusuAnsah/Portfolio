@@ -1,0 +1,7 @@
+/* The colour sets. Choose one in settings.js. */
+:root{color-scheme:light}
+:root,[data-c=navy]{--main:#14284b;--cta:#ff8465;--ctatext:#141c2b;--band:#dde7f5;--accent:#c13a1c;--ink:#141c2b;--soft:#4c566a;--line:#d5dce7;--tint:#f0f4fa}
+[data-c=crimson]{--main:#7a1029;--cta:#fff;--ctatext:#7a1029;--band:#f7e0e2;--accent:#b0132f;--ink:#24151a;--soft:#614c52;--line:#e6d8da;--tint:#fbf3f3}
+[data-c=teal]{--main:#1c2529;--cta:#4bd3c3;--ctatext:#10201f;--band:#d5f1ed;--accent:#0a756b;--ink:#172023;--soft:#4c585c;--line:#d6dedf;--tint:#f0f5f5}
+[data-c=green]{--main:#0c3d2e;--cta:#fff;--ctatext:#0c3d2e;--band:#dcebe1;--accent:#c13a1c;--ink:#14201b;--soft:#4a5751;--line:#d5ddd8;--tint:#eff5f1}
+[data-c=gold]{--main:#0c3d2e;--cta:#f6c927;--ctatext:#14201b;--band:#f6c927;--accent:#c8321a;--ink:#14201b;--soft:#4a5751;--line:#d5ddd8;--tint:#eef4ef}

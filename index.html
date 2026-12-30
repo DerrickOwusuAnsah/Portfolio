@@ -1,352 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <link rel="shortcut icon" type="image/png" href="./images/favicon.png" />
-  <title>
-    Derrick Owusu-Ansah, PMP®, MGIP | Development Sector Leader, Project Management Professional and Monitoring, Evaluation, Research and Learning (MERL) Consultant based in Accra, Ghana.
-  </title>
-  <meta name="description" content="Portfolio of Derrick Owusu-Ansah — project leadership, MERL, analytics, dashboards, and ESG." />
-  <meta name="keywords" content="Project Management, MERL, Power BI, SQL, ESG, Dashboard, Portfolio" />
-  <link rel="stylesheet" href="index.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derrick Owusu-Ansah, PMP | Project management and MERL</title>
+<meta name="description" content="Derrick Owusu-Ansah, PMP. Monitoring, evaluation, GIS and project management for development programmes in Africa.">
+<link rel="icon" type="image/png" href="./images/favicon.png">
+<script src="./settings.js"></script>
+<link rel="stylesheet" href="./colours.css">
+<link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
-
-  <!-- ***** Header / Home ***** -->
-  <header class="header theme-hero" role="banner" id="home">
-    <div class="row">
-      <nav class="nav" role="navigation" aria-label="Primary">
-        <ul class="nav__items">
-          <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
-          <li class="nav__item"><a href="#competencies" class="nav__link">Main Competencies</a></li>
-          <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
-          <li class="nav__item"><a href="#portfolio" class="nav__link">Portfolio</a></li>
-          <li class="nav__item"><a href="#clients" class="nav__link">Clients</a></li>
-          <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
-          <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="bar">
+  <a class="name" href="#top">Derrick Owusu-Ansah</a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#career">Experience</a><a href="#work">Projects</a><a href="#clients">Clients</a><a href="#about">About</a><a class="cta" href="#contact">Contact</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="pitch">
+    <h1>I manage development programmes and measure what they achieve</h1>
+    <p>I’m Derrick Owusu-Ansah, a certified project manager (PMP®) and MERL specialist in Accra, Ghana. MERL means monitoring, evaluation, research and learning.</p>
+    <p class="go"><a class="btn" href="#work">See my projects</a><a class="btn line" href="#contact">Get in touch</a></p>
+  </div>
+  <div class="map" id="heat">
+    <img id="h-img" src="./images/lst-2025.webp" width="900" height="988" alt="Kumasi surface temperature map, 2025">
+    <div class="read">
+      <p class="big"><output id="h-risk" for="h-year">79.8%</output></p>
+      <p>of Kumasi was in the high heat-risk class in <b id="h-y">2025</b></p>
+      <label for="h-year">Move through the years</label>
+      <input type="range" id="h-year" min="0" max="2" step="1" value="2" aria-valuetext="2025">
+      <p class="ticks" aria-hidden="true"><span>2003</span><span>2015</span><span>2025</span></p>
+      <p class="ramp"><span>22 °C</span><i></i><span>48 °C</span></p>
+      <button type="button" class="text" data-open="heat">From my 2026 research paper</button>
+    </div>
+  </div>
+</section>
+<section class="facts" aria-label="Key facts">
+  <p><b>Team of 25</b> led on a CAD 15 million national programme</p>
+  <p><b>200+ officers</b> trained in monitoring across 261 districts</p>
+  <p><b><a href="#affiliations">PMP® and MGIP</a></b> professional credentials</p>
+</section>
+<section class="band" id="services">
+  <h2>What I can do for your programme</h2>
+  <div class="serv" id="serv"></div>
+</section>
+<section class="band" id="career">
+  <h2>Programmes I have managed and measured</h2>
+  <p class="key"><span><i class="pm"></i>Project management</span><span><i></i>MERL</span></p>
+  <div class="gantt" id="gantt"></div>
+  <div class="axis" aria-hidden="true" id="axis"></div>
+  <div class="told" id="told" aria-live="polite"></div>
+</section>
+<section class="band work" id="work">
+  <div class="head"><h2>Projects</h2><div class="filters" id="filters" role="group" aria-label="Show projects by type"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="band" id="clients">
+  <h2>Clients I have worked with</h2>
+  <ul class="logos">
+          <li><img src="./images/wacren.webp" alt="WACREN" loading="lazy"></li>
+          <li><img src="./images/carp.webp" alt="CARP Ghana, Competitive African Rice Platform" loading="lazy"></li>
+          <li><img src="./images/UG.webp" alt="University of Ghana" loading="lazy"></li>
+          <li><img src="./images/sask.png" alt="University of Saskatchewan" loading="lazy"></li>
+          <li><img src="./images/mizzou.png" alt="University of Missouri" loading="lazy"></li>
+          <li><img src="./images/nathan.webp" alt="Nathan" loading="lazy"></li>
+          <li><img src="./images/umap.jpg" alt="University of Missouri Assistance Program, Ghana" loading="lazy"></li>
+          <li><img src="./images/gea.svg" alt="GEA" loading="lazy"></li>
+          <li><img src="./images/farmer.jpg" alt="Farmer Globale" loading="lazy"></li>
+          <li><img src="./images/Mofa.webp" alt="Ministry of Food and Agriculture, Ghana" loading="lazy"></li>
+          <li><img src="./images/gender.webp" alt="Ministry of Gender, Children and Social Protection, Ghana" loading="lazy"></li>
+          <li><img src="./images/bekwai.jpg" alt="Bekwai Municipal Assembly" loading="lazy"></li>
+          <li><img src="./images/offinso.jpg" alt="Offinso Municipal Assembly" loading="lazy"></li>
+          <li><img src="./images/ejisu.jpg" alt="Ejisu Municipal Assembly" loading="lazy"></li>
         </ul>
-      </nav>
-    </div>
-
-    <div class="header__text-box row">
-      <div class="header__text">
-        <h1 class="heading-primary">
-          <span>Derrick Owusu-Ansah, PMP®, MGIP</span>
-        </h1>
-
-        <p>
-          Development Sector Leader || Systems Thinker || Project, Programme & Portfolio Management || MEARL ||
-          Knowledge Management || Data Analytics || Environmental, Social and Governance (ESG) professional.
-        </p>
-
-        <p class="header__location">
-          <span class="pin" aria-hidden="true">📍</span>
-          <span class="sr-only">Location:</span>
-          based in Accra - Ghana, West Africa
-        </p>
-
-        <a href="#contact" class="btn btn--accent">Get in touch</a>
-      </div>
-    </div>
-  </header>
-
-  <main role="main">
-
-    <!-- ***** Main Competencies ***** -->
-    <section id="competencies" class="section section--competencies themed-section theme-slate">
-      <div class="row">
-        <h2>Main Competencies</h2>
-        <ul class="competencies">
-          <li>
-            <strong>Impact Measurement and MEL Leadership:</strong>
-            Led the development and operationalisation of MEL systems for large-scale programmes; skilled in results frameworks, theories of change, logframes, and adaptive learning strategies aligned with impact priorities.
-          </li>
-          <li>
-            <strong>Evaluation and Learning Systems:</strong>
-            Designed and delivered baseline, midline, endline, and impact evaluations using theory-based and mixed-methods approaches, including outcome mapping, contribution analysis, and the Most Significant Change technique.
-          </li>
-          <li>
-            <strong>Data Analytics and Visualisation:</strong>
-            Strong command of qualitative, quantitative, and mixed-methods analysis. Proficient in Power BI, SPSS, STATA, and Excel; experienced in building dashboards and automating data flows for near-real-time reporting.
-          </li>
-          <li>
-            <strong>Knowledge Management and Adaptive Learning:</strong>
-            Develops knowledge products and learning agendas that enable cross-country reflection, peer learning, and continuous improvement; facilitates pause-and-reflect sessions, after-action reviews, and synthesis for programme adaptation.
-          </li>
-          <li>
-            <strong>Programme and Project Cycle Management:</strong>
-            Proven ability to manage project lifecycles from inception to close-out, embedding learning and accountability mechanisms and aligning implementation with intended outcomes and value-for-money principles.
-          </li>
-          <li>
-            <strong>Proposal Design and Resource Mobilisation:</strong>
-            Contributed to winning proposals totalling over $15 million; strong capability in developing MEL components, setting measurable indicators, and crafting learning and evidence-use strategies.
-          </li>
-          <li>
-            <strong>Inclusion and Gender Integration:</strong>
-            Champions Gender Equality and Social Inclusion (GESI) across project design, implementation, and measurement; embeds equity considerations into MEL frameworks and reporting tools.
-          </li>
-          <li>
-            <strong>Stakeholder Engagement and Partnerships:</strong>
-            Skilled in facilitating collaboration across government agencies, funders, community-based organisations, and research institutions; builds trust through inclusive and culturally responsive engagement.
-          </li>
-          <li>
-            <strong>Cross-Cultural and Regional Experience:</strong>
-            Extensive experience in Ghana, ECOWAS countries, and East Africa; delivers remote and in-person technical support to multi-country teams in diverse implementation contexts.
-          </li>
+  <h3>Who funded my clients’ projects</h3>
+  <p>These organisations fund or have funded projects run by my clients. They are not my direct clients.</p>
+  <ul class="logos small">
+          <li><img src="./images/agra.webp" alt="AGRA" loading="lazy"></li>
+          <li><b>Gates Foundation</b></li>
+          <li><img src="./images/usaid.png" alt="USAID" loading="lazy"></li>
+          <li><img src="./images/usda.png" alt="USDA" loading="lazy"></li>
+          <li><img src="./images/mcf.jpg" alt="Mastercard Foundation" loading="lazy"></li>
+          <li><img src="./images/gag.png" alt="Global Affairs Canada" loading="lazy"></li>
+          <li><img src="./images/unicef.webp" alt="UNICEF" loading="lazy"></li>
+          <li><img src="./images/iom.jpg" alt="IOM" loading="lazy"></li>
+          <li><img src="./images/kic.png" alt="Kosmos Innovation Center" loading="lazy"></li>
+          <li><img src="./images/technoserve.webp" alt="TechnoServe" loading="lazy"></li>
+          <li><img src="./images/landscape-alliance.webp" alt="Landscape Alliance, CIFOR and ICRAF in action" loading="lazy"></li>
         </ul>
-      </div>
-    </section>
-
-    <!-- ***** Skills ***** -->
-    <section id="skills" class="section section--skills themed-section theme-ink">
-      <div class="row">
-        <h2>Key Skills</h2>
-        <ul class="skills">
-          <li><strong>Data Tools and Software:</strong> Power BI, Tableau, SPSS, STATA, NVivo, Microsoft Excel (Power Query, Pivot Tables), SQL - Postgresql, Microsoft 365</li>
-          <li><strong>Data Collection Platforms:</strong> KoboCollect, ODK, SurveyCTO, Google Forms, Microsoft Forms, REDCap</li>
-          <li><strong>Monitoring, Evaluation, and Learning (MEL) Frameworks:</strong> Results-Based Management (RBM), Logical Frameworks</li>
-          <li><strong>Frameworks:</strong> Theory of Change, Contribution Analysis, Outcome Harvesting</li>
-          <li><strong>Research and Evaluation Methods:</strong> Mixed-methods studies, participatory evaluations, baseline and endline surveys, outcome mapping, impact evaluations</li>
-          <li><strong>Technical Areas:</strong> Data quality assessments, data visualisation, dashboard development, real-time reporting, participatory MEL</li>
-          <li><strong>Thematic Sectors:</strong> Agriculture, youth development, entrepreneurship, education, WASH, health, climate change and sustainability, livelihoods</li>
-          <li><strong>Languages:</strong> English (fluent)</li>
-          <li><strong>Professional Attributes:</strong> Analytical thinking, culturally sensitive facilitation, stakeholder negotiation, adaptive leadership, integrity</li>
-          <li><strong>Communication and Presentation:</strong> Skilled in presenting complex data to diverse audiences through reports, presentations, infographics, and dashboards</li>
-          <li><strong>Work Style:</strong> Collaborative team contributor, continuous learner, proactive problem solver, values-led and impact-oriented</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ***** Portfolio ***** -->
-    <section class="portfolio themed-section theme-plum" id="portfolio">
-      <div class="row">
-        <h2>Portfolio</h2>
-
-        <section class="portfolio__category">
-          <h3>Dashboards, DAX &amp; Measures</h3>
-          <div class="work__boxes work__boxes--grid">
-            <!-- Card 1 -->
-            <div class="work__box work__box--stack">
-              <h4 class="work__title">Unity Performance Dashboard (Power BI)</h4>
-              <p class="work__summary">
-                The Unity Financial Performance Dashboard provides a clear snapshot of profitability,
-                efficiency, and risk, highlighting strong revenue resilience, stable balance sheet growth,
-                and areas where cost efficiency strategies are required.
-              </p>
-              <div class="work__media">
-                <img src="./images/Unity dashboard_Page_1.jpg" class="work__image" alt="Unity dashboard – overview">
-                <img src="./images/Unity dashboard_Page_2.jpg" class="work__image" alt="Unity dashboard – details">
-              </div>
-              <ul class="work__keywords">
-                <li>Power BI</li><li>DAX</li><li>Power Query</li>
-              </ul>
-              <div class="work__links">
-                <a href="https://github.com/DerrickOwusuAnsah/Unity-Performance-Dashboard" target="_blank" class="btn btn--accent">View details &rarr;</a>
-              </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="work__box work__box--stack">
-              <h4 class="work__title">SwiftShip Production Dashboard</h4>
-              <p class="work__summary">
-                The SwiftShip Production Dashboard visualises global trends in movies and TV shows,
-                with a collapsible filter panel for country and release year selection to enhance interactivity.
-              </p>
-              <div class="work__media">
-                <img src="./images/SwiftShip Production dashboard-1.png" class="work__image" alt="SwiftShip dashboard – overview">
-                <img src="./images/SwiftShip Production dashboard-2.png" class="work__image" alt="SwiftShip dashboard – details">
-              </div>
-              <ul class="work__keywords">
-                <li>Power BI</li><li>DAX</li><li>ETL</li>
-              </ul>
-              <div class="work__links">
-                <a href="https://github.com/DerrickOwusuAnsah/Swift-Production-Dashboard" target="_blank" class="btn btn--accent">View details &rarr;</a>
-              </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="work__box work__box--stack">
-              <h4 class="work__title">Aurora Foundation Dashboard</h4>
-              <p class="work__summary">
-                Project management dashboard with measures for cost reduction, income generation, process improvement,
-                working capital, cost–benefit, and project summary.
-              </p>
-              <div class="work__media">
-                <img src="./images/PM Dashboard - Project.jpg" class="work__image" alt="Aurora Foundation – project management dashboard">
-              </div>
-              <ul class="work__keywords">
-                <li>Power BI</li><li>DAX</li><li>ETL</li>
-              </ul>
-              <div class="work__links">
-                <a href="https://github.com/youruser/swiftship-dashboard" target="_blank" class="btn btn--accent">View details &rarr;</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="portfolio__category">
-          <h3>Excel Templates and More</h3>
-          <div class="work__boxes work__boxes--grid">
-            <div class="work__box work__box--stack">
-              <h4 class="work__title">Project Gantt Tracker</h4>
-              <p>Status automation integrates conditional formatting rules, dynamic timeline slicers, and a risk RAG summary to enhance project monitoring. This Project Management tool enables real-time visualization of task progress, schedule variance, and risk levels, allowing project teams to track implementation efficiency and make data-driven adjustments across milestones. </p>
-              <ul class="work__keywords"><li>Excel</li><li>Conditional Formatting</li><li>VBA-lite</li></ul>
-              <div class="work__media">
-                <img src="./images/PM Gannt Chart.png" class="work__image" alt="Gantt Tracker">
-                <img src="./images/PM Gannt Chart1.png" class="work__image" alt="Gantt Tracker1">
-              </div>
-              <div class="work__links">
-                <a href="https://1drv.ms/x/c/37da2f1c3578b192/EaT8P3rrsYpIsYR4D9s1ErQBI1sYle2wpda5MxYcO4ojow?e=ibRXfe" target="_blank" class="btn btn--accent">View Template &rarr;</a>
-              </div>
-            </div>
-
-            <div class="work__box work__box--stack">
-              <h4 class="work__title">Strategy Planning Template</h4>
-              <p>The strategy planning template integrates activity planning, implementation tracking, and performance monitoring within one structured Excel tool. It aligns objectives, timelines, and team roles, using dynamic Gantt visualization, automated progress tracking, and colour-coded status updates to enhance coordination, accountability, and data-driven decision-making across youth development interventions and implementation cycles. </p>
-              <ul class="work__keywords"><li>Excel</li><li>Conditional Formatting</li><li>Filter Function</li><li>Let Function</li></ul>
-              <div class="work__media">
-                <img src="./images/Stragegy Implementation.png" class="work__image" alt="Strategy Planning Template">
-                <img src="./images/Stragegy Details.png" class="work__image" alt="Strategy Details Template">
-              </div>
-              <div class="work__links">
-                <a href="https://1drv.ms/x/c/37da2f1c3578b192/ESj0zVanY_xCn5GioxDQwBIBJWXL3fV_KSick6cMT0ergw?e=jNdsWb" target="_blank" class="btn btn--accent">View Template &rarr;</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="portfolio__category">
-          <h3>Data Collection Tools</h3>
-          <div class="work__boxes work__boxes--grid">
-            <div class="work__box work__box--stack">
-              <h4 class="work__title">Project Application Portal - Kobo/SurveyCTO Tooling</h4>
-              <p>Project Application Form with constraints, cascading selects, calculated fields, audit fields, and auto-generated IDs</p>
-              <ul class="work__keywords"><li>Kobo</li><li>SurveyCTO</li><li>XLSForm</li></ul>
-              <div class="work__media">
-                <img src="./images/GHDH1.png" class="work__image" alt="Kobo Tooling">
-                <img src="./images/GHDH2.png" class="work__image" alt="Kobo Tooling">
-              </div>
-              <div class="work__links">
-                <a href="https://ee-eu.kobotoolbox.org/preview/AMwS6QsO" target="_blank" class="btn btn--accent">View form &rarr;</a>
-              </div>
-            </div>
-
-            <div class="work__box work__box--stack">
-              <h4 class="work__title">Training Data Reporting - Kobo/SurveyCTO Tooling</h4>
-              <p>Training Data Reporting Form with constraints, cascading selects, audit fields, and auto-generated IDs. Linked to a pre-loaded participant database for selection by the District Coordinating Office during reporting.</p>
-              <ul class="work__keywords"><li>Kobo</li><li>SurveyCTO</li><li>XLSForm</li></ul>
-              <div class="work__media">
-                <img src="./images/YEGP1.png" class="work__image" alt="Kobo Tooling">
-                <img src="./images/YEGP2.png" class="work__image" alt="Kobo Tooling">
-              </div>
-              <div class="work__links">
-                <a href="https://ee-eu.kobotoolbox.org/preview/0pkWhrCU" target="_blank" class="btn btn--accent">View form &rarr;</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-   
-      </div>
-    </section>
-
-    <!-- ***** Clients ***** -->
-    <section class="client themed-section theme-cloud" id="clients">
-      <div class="row">
-        <h2>Clients & their Funding Partners</h2>
-        <div class="client__logos">
-          <div class="client__logo-card"><img src="./images/UG.webp" class="client__logo" alt="University of Ghana" /></div>
-          <div class="client__logo-card"><img src="./images/sask.png" class="client__logo" alt="University of Saskatchewan" /></div>
-          <div class="client__logo-card"><img src="./images/MU.png" class="client__logo" alt="Mizzou" /></div>
-          <div class="client__logo-card"><img src="./images/nathan.webp" class="client__logo" alt="Nathan" /></div>
-          <div class="client__logo-card"><img src="./images/umap.jpg" class="client__logo" alt="UMAP" /></div>
-          <div class="client__logo-card"><img src="./images/gea.svg" class="client__logo" alt="GEA" /></div>
-          <div class="client__logo-card"><img src="./images/unicef.webp" class="client__logo" alt="UNICEF" /></div>
-          <div class="client__logo-card"><img src="./images/farmer.jpg" class="client__logo" alt="farmer globale" /></div>
-          <div class="client__logo-card"><img src="./images/iom.jpg" class="client__logo" alt="IOM" /></div>
-          <div class="client__logo-card"><img src="./images/Mofa.webp" class="client__logo" alt="MOFA" /></div>
-          <div class="client__logo-card"><img src="./images/gender.webp" class="client__logo" alt="MoGCSP" /></div>
-          <div class="client__logo-card"><img src="./images/usaid.png" class="client__logo" alt="USAID" /></div>
-          <div class="client__logo-card"><img src="./images/usda.png" class="client__logo" alt="USDA" /></div>
-          <div class="client__logo-card"><img src="./images/mcf.jpg" class="client__logo" alt="Mastercard Foundation" /></div>
-          <div class="client__logo-card"><img src="./images/gag.png" class="client__logo" alt="Global Affairs Canada" /></div>
-          <div class="client__logo-card"><img src="./images/bekwai.jpg" class="client__logo" alt="Bekwai Municipal Assembly" /></div>
-          <div class="client__logo-card"><img src="./images/offinso.jpg" class="client__logo" alt="Offinso Municipal Assembly" /></div>
-          <div class="client__logo-card"><img src="./images/ejisu.jpg" class="client__logo" alt="Ejisu Municipal Assembly" /></div>
-          <div class="client__logo-card"><img src="./images/kic.png" class="client__logo" alt="KIC" /></div>
-          <div class="client__logo-card"><img src="./images/technoserve.webp" class="client__logo" alt="Technoserve" /></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ***** About ***** -->
-    <section class="about themed-section theme-porcelain" id="about">
-      <div class="row">
-        <h2>About Me</h2>
-        <div class="about__content">
-          <div class="about__text">
-            <p>
-              Accomplished Systems Thinker, Strategic Leader, and MERL Specialist with over 15 years of progressive experience delivering complex, multi-sectoral programmes that drive inclusive growth, youth employment, and sustainable development across Africa. Certified Project Management Professional (PMP) with a proven record of designing and implementing large-scale, high-impact initiatives in technical and vocational education, workforce development, WASH, health, agriculture, entrepreneurship, and local governance, focusing on young people, especially women and underserved groups. Expert in results-based management, adaptive programme design, and rigorous mixed-methods impact evaluation, I have led end-to-end strategy execution, from theory of change development, logframe design, and policy frameworks to data-driven learning systems and performance monitoring. Skilled in building multi-stakeholder partnerships, strengthening institutional capacity, and integrating GEDSI considerations into programmes to ensure equitable impact. Experienced in multi-country agricultural and socio-economic studies, environmental impact assessments, and large-scale evaluations across sub-Saharan Africa. Proficient in both Waterfall and Agile methodologies, with advanced command of donor frameworks, data visualisation tools, and digital data collection platforms.
-            </p>
-            <a href="#" class="btn btn--accent">My Resume</a>
-          </div>
-          <div class="about__photo-container">
-            <img class="about__photo" src="./images/Dee.JPG" alt="Portrait of Derrick Owusu-Ansah" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ***** Contact ***** -->
-  <section class="contact themed-section theme-sand" id="contact">
-    <div class="row">
-      <h2>Get in Touch</h2>
-      <div class="contact__info">
-        <p>
-          Are you looking for support in Project Strategy Planning and Implementation or Monitoring, Evaluation, Research & Learning (MERL)?
-          Or need help building MEL systems and conducting impact evaluations?
-          Or maybe you want to explore data and business analytics, knowledge management, or integrating ESG principles into your programmes?
-          Or perhaps you simply have a question, some advice to share, or just want to say Hi 👋?
-          In any case, feel free to reach out — I’ll do my best to respond. 😊
-          The quickest way to get in touch with me is via email.
-        </p>
-        <a href="mailto:derrickoansah@gmail.com" class="btn btn--accent">derrickoansah@gmail.com</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ***** Footer ***** -->
-  <footer role="contentinfo" class="footer theme-footer">
-    <div class="row">
-      <ul class="footer__social-links">
-        <li class="footer__social-link-item">
-          <a href="https://www.linkedin.com/in/derrick-owusu-ansah-pmp">
-            <img src="./images/linkedin.svg" title="Link to Linkedin Profile" class="footer__social-image" alt="Linkedin">
-          </a>
-        </li>
-        <li class="footer__social-link-item">
-          <a href="https://x.com/DerrioWorld" title="Link to Twitter Profile">
-            <img src="./images/x.svg" class="footer__social-image" alt="Twitter">
-          </a>
-        </li>
-        <li class="footer__social-link-item">
-          <a href="https://github.com/DerrickOwusuAnsah/" title="Link to Github Profile">
-            <img src="./images/github.svg" class="footer__social-image" alt="Github">
-          </a>
-        </li>
-      </ul>
-      <p>&copy; 2025 - Portfolio designed & developed by Derrick Owusu-Ansah.</p>
-    </div>
-  </footer>
-
-  <a href="#home" class="back-to-top" title="Back to Top">
-    <img src="./images/arrow-up.svg" alt="Back to Top" class="back-to-top__image"/>
-  </a>
-
-  <script src="./index.js"></script>
+</section>
+<section class="band about" id="about">
+  <img src="./images/derrick.webp" width="600" height="600" alt="Portrait of Derrick Owusu-Ansah" loading="lazy">
+  <div>
+    <h2>About me</h2>
+    <p>I have designed and run programmes in youth employment, agriculture, technical and vocational education, WASH, health, entrepreneurship and local governance. My focus is on young people, especially women and underserved groups.</p>
+    <p>I manage the delivery side (workplans, budgets, teams, partners and donor reports) and the evidence side (theory of change, monitoring systems, evaluation and learning). I have worked in Ghana, other ECOWAS countries and East Africa.</p>
+    <p><a class="btn dark" href="https://www.linkedin.com/in/derrick-owusu-ansah-pmp" target="_blank" rel="noopener">View my LinkedIn profile</a></p>
+  </div>
+  <dl>
+    <div><dt>Project management</dt><dd>Workplans, budgets, partner coordination, donor reporting, team supervision</dd></div>
+    <div><dt>Data tools</dt><dd>Power BI, Tableau, SPSS, STATA, NVivo, Excel, PostgreSQL</dd></div>
+    <div><dt>Data collection</dt><dd>KoboCollect, ODK, SurveyCTO, REDCap</dd></div>
+    <div><dt>GIS</dt><dd>Google Earth Engine, ArcGIS Pro</dd></div>
+    <div><dt>Methods</dt><dd>Theory of Change, Contribution Analysis, Outcome Harvesting, mixed-methods studies, impact evaluation</dd></div>
+  </dl>
+</section>
+<section class="band" id="affiliations">
+  <h2>Professional affiliations</h2>
+  <ul class="aff">
+    <li><b>Project Management Institute (PMI)</b><span>Member and certified Project Management Professional (PMP®)</span></li>
+    <li><b>Ghana Institute of Planners (GIP)</b><span>Member (MGIP)</span></li>
+    <li><b>African Evaluation Association (AfrEA)</b><span>Member</span></li>
+    <li><b>Ghana Monitoring and Evaluation Forum (GMEF)</b><span>Member</span></li>
+  </ul>
+  <div class="creds">
+    <div><h3>Certifications and training</h3>
+    <ul class="dated two">
+      <li><time>2025</time><div><b>Business Data Analytics Certificate</b><span>Centre for Business Analysis</span></div></li>
+      <li><time>2024</time><div><b>Project Management Professional (PMP®)</b><span>Project Management Institute</span></div></li>
+      <li><time>2024</time><div><b>Managing Successful Field Research</b><span>World Bank Institute for Economic Development</span></div></li>
+      <li><time>2020</time><div><b>GIS, Stata, SPSS and Microsoft Power BI</b><span>Ghana Monitoring and Evaluation Forum</span></div></li>
+      <li><time>2019</time><div><b>Results-Based Project Management: Monitoring and Evaluation</b><span>University of the Witwatersrand</span></div></li>
+      <li><time>2018</time><div><b>Survey Techniques using CAPI and NVivo</b><span>Institute of Statistical, Social and Economic Research (ISSER), University of Ghana</span></div></li>
+      <li><time>2016</time><div><b>Certificate in Monitoring and Evaluation</b><span>Ghana Institute of Management and Public Administration (GIMPA)</span></div></li>
+    </ul></div>
+  </div>
+</section>
+</main>
+<footer class="band" id="contact">
+  <h2>Tell me what you need to plan, measure or learn</h2>
+  <p>Email is the quickest way to reach me.</p>
+  <p class="go"><a class="btn" href="mailto:derrickoansah@gmail.com">derrickoansah@gmail.com</a></p>
+  <p class="foot"><a href="https://www.linkedin.com/in/derrick-owusu-ansah-pmp">LinkedIn</a><a href="https://github.com/DerrickOwusuAnsah/">GitHub</a><a href="https://x.com/DerrioWorld">X</a><span>Accra, Ghana</span></p>
+</footer>
+<div class="pick" hidden role="group" aria-label="Try colours"><span>Try colours</span><button type="button" data-set="navy" aria-pressed="true"><i style="--a:#14284b;--b:#ff8465"></i>Navy</button><button type="button" data-set="crimson" aria-pressed="false"><i style="--a:#7a1029;--b:#f7e0e2"></i>Crimson</button><button type="button" data-set="teal" aria-pressed="false"><i style="--a:#1c2529;--b:#4bd3c3"></i>Teal</button><button type="button" data-set="green" aria-pressed="false"><i style="--a:#0c3d2e;--b:#fff"></i>Green</button><button type="button" data-set="gold" aria-pressed="false"><i style="--a:#0c3d2e;--b:#f6c927"></i>Gold</button></div>
+<dialog id="case" aria-labelledby="c-title"><div class="ctop"><button type="button" id="c-close">Close</button></div><div id="c-body"></div></dialog>
+<script src="./app.js"></script>
 </body>
 </html>

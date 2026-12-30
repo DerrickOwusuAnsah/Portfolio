@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project delay simulator</title>
+<meta name="description" content="A sample project where you can see what a delay does to the schedule, budget and risks, and what to do about it.">
+<script src="../settings.js"></script>
+<link rel="stylesheet" href="../colours.css">
+<link rel="stylesheet" href="./pm.css">
+</head>
+<body>
+<header class="band top">
+  <a class="back" href="../index.html#work">Back to projects</a>
+  <p class="tag">Sample data</p>
+  <h1>What happens when one activity runs late?</h1>
+  <p class="lead">This fictional project sets up three youth training centres in 52 weeks with USD 700,000. The grant closes at the end of week 56. Make something late, then try to rescue the project.</p>
+</header>
+<main>
+<section class="band ctl" aria-label="Choose a delay">
+  <div>
+    <h2>1. Make something late</h2>
+    <div class="pre" id="pre" role="group" aria-label="Ready-made delays"></div>
+    <div class="two">
+      <div><label for="task">Activity</label><select id="task"></select></div>
+      <div><label for="delay">Weeks late: <output id="d-out" for="delay">6</output></label><input type="range" id="delay" min="0" max="12" step="1" value="6"></div>
+    </div>
+  </div>
+  <div>
+    <h2>2. Choose a response</h2>
+    <label class="chk"><input type="checkbox" id="over"><span><b>Overlap the work</b>Start training at the first finished centre, 3 weeks early. Costs USD 6,000.</span></label>
+    <label class="chk"><input type="checkbox" id="crash"><span><b>Add a second training team</b>Cut training from 20 weeks to 16. Costs USD 20,000.</span></label>
+  </div>
+</section>
+<section class="band res" aria-live="polite">
+  <div class="nums" id="nums"></div>
+  <div class="advice" id="advice"></div>
+</section>
+<section class="band">
+  <h2>Schedule</h2>
+  <p class="key"><span><i class="crit"></i>Critical: any delay here moves the end date</span><span><i class="ok"></i>Has spare time</span><span><i class="base"></i>Original plan</span></p>
+  <div class="gantt" id="gantt"></div>
+</section>
+<section class="band tint">
+  <h2>Budget</h2>
+  <p id="bsay" class="say"></p>
+  <div class="bud" id="bud"></div>
+</section>
+<section class="band">
+  <h2>Risk register</h2>
+  <p class="say">Scores are likelihood times impact, each from 1 to 5. They change with your choices above.</p>
+  <div class="risks">
+    <div class="mx"><div class="grid5" id="mx"></div><p class="x">Impact, low to high</p></div>
+    <ol id="rl"></ol>
+  </div>
+</section>
+<section class="band dark">
+  <h2>What this example shows</h2>
+  <div class="cols">
+    <p><b>Finding the critical path</b>Six of the ten activities decide the end date. The others have spare time, so a short delay there costs nothing.</p>
+    <p><b>Protecting the contingency</b>Each extra week costs USD 3,000 in staff and office costs, so time lost becomes money lost.</p>
+    <p><b>Telling the funder early</b>When no response fits the time and the money, the right step is to ask for an extension before the grant closes.</p>
+  </div>
+  <p class="note">The project, its costs and its risks are fictional. This is not client work. The model assumes that a late activity costs no more in itself, and that only staff and office costs grow with time. It does not include effects such as price rises.</p>
+  <p class="go"><a class="btn" href="../index.html#career">See programmes I have managed</a></p>
+</section>
+</main>
+<script src="./pm.js"></script>
+</body>
+</html>
