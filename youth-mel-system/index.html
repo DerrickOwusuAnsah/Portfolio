@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youth development MEL system | Derrick Owusu-Ansah</title>
+<meta name="description" content="A sample MEL system for youth development: theory of change, 21 indicators, tracking, data checks and learning.">
+<style>
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(./fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(./fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:400;font-display:swap;src:url(./fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-weight:600;font-display:swap;src:url(./fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--pink:#ff3258;--white:#f0e9f2;--text:#d6d3d8;--quiet:#aaa4ae;--line:#38343a;--card:#111012;--blue:#338ced}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:#000;color:var(--text);font:17px/1.6 "Hanken Grotesk",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,sans-serif;font-weight:400;line-height:1.2;color:var(--white);text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.2vw,3.7rem);line-height:1.08;max-width:19ch}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:28px}
+h2::after{content:"";display:block;width:80px;height:2px;margin-top:14px;background:var(--pink)}
+h3{font-size:1.35rem;font-weight:500}
+a{color:var(--white)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.row{width:100%;max-width:1220px;margin:0 auto;padding-inline:20px}
+section{padding:clamp(48px,6vw,80px) 0;border-top:1px solid var(--line)}
+header{padding:20px 0 44px}
+.back{display:inline-block;padding:10px 0;margin-bottom:24px;font-family:Jost,sans-serif;text-decoration:none}
+.back:hover{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:6px}
+.tag{display:inline-block;padding:2px 12px;margin-bottom:16px;border-radius:99px;background:#2b272d;font-size:.94rem}
+header p{max-width:66ch;margin-top:18px}
+.lead{font:400 clamp(1.2rem,2.2vw,1.55rem)/1.4 Jost,sans-serif;color:var(--white)}
+.intro{max-width:70ch;margin:-8px 0 24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+.toc .lab{grid-column:1/-1;font-size:.92rem;color:var(--quiet);margin-bottom:-6px}
+.toc .lab:not(:first-child){margin-top:8px}
+.node{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:104px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--white);text-align:left;line-height:1.35}
+.node.wide{grid-column:1/-1;min-height:0}
+.node:hover{background:#1d1b1f}
+.node[aria-pressed=true]{background:#12355c;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.dots{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.88rem;color:var(--text)}
+.st{white-space:nowrap}
+.top .st{flex:none}
+.st::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:#0aac23}
+.st.w::before{background:#e0a100;border-radius:0;transform:rotate(45deg) scale(.85)}
+.st.b::before{background:#ff5f5f;border-radius:2px}
+.st.n::before{background:none;box-shadow:inset 0 0 0 2px var(--quiet)}
+.detail{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:20px}
+.detail h3{margin-bottom:4px}
+.ind{display:block;width:100%;padding:13px 12px;border:0;border-top:1px solid var(--line);background:none;text-align:left}
+.ind:hover{background:#1d1b1f}
+.ind[aria-pressed=true]{background:#2b272d}
+.ind .top{display:flex;justify-content:space-between;gap:14px;color:var(--white);font-weight:600;line-height:1.35}
+.track{position:relative;display:block;height:14px;margin:9px 0 7px;border-radius:4px;background:#29252b}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:var(--blue)}
+.track b{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#fff}
+.track u{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dotted #c9c3cd}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:.9rem;color:var(--text)}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px;font-size:.88rem;color:var(--quiet)}
+.key span::before{content:"";display:inline-block;margin-right:8px;vertical-align:-2px}
+.key .k1::before{width:20px;height:11px;border-radius:0 3px 3px 0;background:var(--blue)}
+.key .k2::before{width:3px;height:15px;background:#fff}
+.key .k3::before{height:15px;border-left:2px dotted #c9c3cd}
+.ref{border-left:1px solid var(--line);padding-left:28px}
+.ref p{margin:6px 0 14px}
+.ref dl{display:grid;grid-template-columns:minmax(0,8.2em) minmax(0,1fr);gap:7px 14px;font-size:.95rem;line-height:1.45}
+.ref dt{color:var(--quiet)}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.qs div{padding:8px 4px;border-radius:6px;background:#2b272d;text-align:center;font-size:.86rem;line-height:1.35}
+.qs b{display:block;font-size:1.05rem;color:var(--white);font-weight:600;font-variant-numeric:tabular-nums}
+.test{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:start}
+.checks label{display:flex;gap:14px;align-items:center;min-height:56px;padding:8px 0;border-top:1px solid var(--line);color:var(--white);cursor:pointer;line-height:1.35}
+.checks small{display:block;font-size:.88rem;color:var(--quiet)}
+.checks input{flex:none;width:24px;height:24px;accent-color:var(--pink)}
+.big{font:400 clamp(3.4rem,8vw,5.4rem)/1 Jost,sans-serif;color:var(--white);font-variant-numeric:tabular-nums}
+.hb{display:grid;grid-template-columns:7.6em minmax(0,1fr) 3em;gap:12px;align-items:center;margin-top:12px;line-height:1.25}
+.hb span{display:block}
+.hb i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--blue);transition:width .25s}
+.hb b{font-weight:600;color:var(--white);text-align:right;font-variant-numeric:tabular-nums}
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+.finds>div{border-top:1px solid var(--line);padding-top:18px}
+.fig{display:block;font:400 2.5rem/1.1 Jost,sans-serif;color:var(--white);margin-bottom:8px}
+.finds p{margin-top:8px;max-width:60ch}
+.do{color:var(--white)}
+.steps{display:grid;gap:44px}
+.step{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px 36px;align-items:start}
+.step p{margin-top:8px}
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.note{font-size:.92rem;color:var(--quiet);margin-top:12px}
+ul.plain{list-style:none;max-width:78ch}
+ul.plain li{padding:12px 0;border-top:1px solid var(--line)}
+footer{padding:36px 0;border-top:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:8px 24px;border:1px solid var(--pink);background:none;color:var(--white);font-family:Jost,sans-serif;text-decoration:none}
+.btn:hover{background:#ff325833}
+@media(prefers-reduced-motion:reduce){.hb i{transition:none}}
+@media(max-width:820px){.detail,.test,.finds,.step{grid-template-columns:minmax(0,1fr)}.ref{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}}
+@media(max-width:560px){.toc{gap:8px}.toc .node:not(.wide){grid-column:1/-1;min-height:0}.panel{padding:14px}.ind{padding-inline:6px}.hb{grid-template-columns:6em minmax(0,1fr) 2.8em}}
+</style>
+</head>
+<body>
+<header><div class="row">
+  <a class="back" href="../index.html#work">&larr; Derrick Owusu-Ansah, all projects</a><br>
+  <span class="tag">Sample data</span>
+  <h1>Most graduates found work. Few found a decent job.</h1>
+  <p class="lead">In a survey of a youth skills programme, 56% of graduates were in work three months later. Only 21% had a job with fair pay, a contract, safe conditions and reasonable hours.</p>
+  <p>This monitoring, evaluation and learning (MEL) system was designed to show that difference. It covers the theory of change, 21 indicators, data collection, tracking and decisions. The programme and all figures are fictional, and this is not client work.</p>
+  <p><strong>Skills shown:</strong> theory of change, indicator design, target setting, survey design, data quality checks, evaluation planning, Excel and KoboToolbox forms.</p>
+</div></header>
+<main>
+<section style="border:0;padding-top:0"><div class="row">
+  <h2>Follow the theory of change</h2>
+  <p class="intro">Select a step to see how it is measured and how 2025 went. Then select an indicator for its full definition.</p>
+  <div class="toc" id="toc"></div>
+  <div class="panel detail"><div id="list"></div><div class="ref" id="ref" aria-live="polite"></div></div>
+</div></section>
+
+<section><div class="row">
+  <h2>The definition decides the result</h2>
+  <p class="intro">What counts as a good job? Switch the tests on and off to see how the same graduates produce a different answer.</p>
+  <div class="panel test">
+    <div class="checks" id="checks"></div>
+    <div><p class="big" id="big"></p><p id="say" aria-live="polite"></p><div id="hb"></div><p class="note">471 graduates reached, from a sample of 540. The margin of error for the all-tests result is about 4 points either way.</p></div>
+  </div>
+</div></section>
+
+<section><div class="row">
+  <h2>What was found, and what was decided</h2>
+  <div class="finds">
+    <div><span class="fig">52% of jobs</span><h3>Missing paperwork is the main problem</h3><p>Most jobs pay enough and are safe, but half have no contract or business registration.</p><p class="do">Decision: put a written contract in every employer agreement, and help self-employed graduates register.</p></div>
+    <div><span class="fig">15% against 26%</span><h3>Young women are less likely to get a decent job</h3><p>They finish training at the same rate as young men, so the gap opens after the course.</p><p class="do">Decision: hold women-only group discussions first, and split the result by trade in the next survey.</p></div>
+    <div><span class="fig">33 of 36 centres</span><h3>Councils meet, but few proposals lead to action</h3><p>Centres acted on 41% of what young people proposed. Counting councils alone would have looked like success.</p><p class="do">Decision: give each council a small budget, and require a written reply within 30 days.</p></div>
+    <div><span class="fig">58% and 56%</span><h3>Two sources agree on how many are in work</h3><p>Centres report their own graduates, so outside interviewers checked a sample. The gap is within the margin of error.</p><p class="do">Decision: keep using centre reports each month, and repeat the independent check each quarter.</p></div>
+  </div>
+</div></section>
+
+<section><div class="row">
+  <h2>How the system works</h2>
+  <div class="steps">
+    <div class="step"><div><h3>Track results without retyping</h3><p>Centre reports, survey answers and programme records feed one Excel workbook. It calculates each quarter, the year and a status against target.</p></div><div class="shot"><img src="./images/mel-tracker.webp" width="1800" height="1440" loading="lazy" alt="Indicator tracking table in Excel with quarterly results, targets and a status for each indicator"></div></div>
+    <div class="step"><div><h3>Check the data before using it</h3><p>The workbook flags missing and late reports, duplicates and numbers that cannot be right. It found three reports to fix.</p></div><div class="shot"><img src="./images/mel-checks.webp" width="1800" height="1584" loading="lazy" alt="Excel data checks page listing missing, late and impossible reports with a flag for each"></div></div>
+    <div class="step"><div><h3>Give managers one page</h3><p>The dashboard shows where the programme is behind, for whom, and why. Each finding then goes into an action log with an owner and a date.</p></div><div class="shot"><img src="./images/mel-dashboard.webp" width="1800" height="1261" loading="lazy" alt="Excel dashboard with headline figures, status by level, results by sex and reasons jobs fall short"></div></div>
+  </div>
+  <div class="btns"><a class="btn" href="./downloads/youth-mel-system.xlsx" download>Download the Excel system</a><a class="btn" href="./downloads/graduate-follow-up-form.xlsx" download>Download the Kobo survey form</a></div>
+</div></section>
+
+<section><div class="row">
+  <h2>Limits and safeguards</h2>
+  <ul class="plain">
+    <li>The data was generated for this example, with these patterns built in. It says nothing about any real place or programme.</li>
+    <li>These results show change, not proof that the programme caused it. The evaluation plan compares graduates with eligible applicants on a waiting list.</li>
+    <li>The decent job test is a programme minimum. It is narrower than the International Labour Organization&rsquo;s definition of decent work.</li>
+    <li>Everyone gives consent before the survey, with a guardian&rsquo;s agreement for those under 18. Reports of harm go to a safeguarding lead and are never stored with survey answers.</li>
+    <li>The youth employment indicator follows <a href="https://worldbank.github.io/sdg-metadata/metadata/en/8-6-1">Sustainable Development Goal indicator 8.6.1</a>, and the evaluation questions use the <a href="https://www.oecd.org/en/publications/applying-evaluation-criteria-thoughtfully_543e84ed-en.html">OECD evaluation criteria</a>.</li>
+    <li>The monthly centre reports are the ones in the <a href="../dhis2-case-study/index.html">DHIS2 sample case study</a>.</li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="row"><a class="btn" href="../index.html#work">&larr; Back to all projects</a></div></footer>
+<script>
+{
+const DATA={"res":[["IM","Impact","Young people in the programme districts earn a decent living and have a say in decisions that affect them","The local economy stays stable enough for new businesses and hiring"],["O1","Outcome","Graduates move into decent work","Employers have vacancies and pay graduates fairly"],["O2","Outcome","Young people gain practical skills and confidence","Skills taught match what local employers and customers want"],["O3","Outcome","Young people influence how their centres are run","Centre managers are willing to act on what young people propose"],["P1","Output","Young people enrol in and complete good-quality training","Families support attendance, including for young women"],["P2","Output","Trainers and employers are ready to support young people","Trained trainers stay in post"],["P3","Output","Youth councils and feedback channels work in every centre","Young people feel safe to speak up"],["M","System","Reports arrive complete and on time","Centres have a phone or computer and a named reporting officer"]],"ind":[{"c":"IM.1","r":"IM","n":"Youth not in employment, education or training","d":"Share of people aged 15 to 24 in programme districts who are not in work, school or training in the survey reference week.","u":"%","sp":"Sex, district, disability","s":"Household survey","f":"2025 and 2027","o":"Evaluation partner","b":0.31,"bs":"Household survey, early 2025","t":[null,null,0.27],"a":"SDG indicator 8.6.1","l":"Moves with the wider economy, so the programme can only claim to contribute. Covers ages 15 to 24, while the programme serves 15 to 35.","q":[null,null,null,null],"y":null,"of":null,"st":"Not due yet"},{"c":"IM.2","r":"IM","n":"Youth who say local decisions respond to them","d":"Share of people aged 15 to 35 in programme districts who agree that local decision-making is inclusive and responsive.","u":"%","sp":"Sex, district, disability","s":"Household survey","f":"2025 and 2027","o":"Evaluation partner","b":0.24,"bs":"Household survey, early 2025","t":[null,null,0.32],"a":"Adapted from SDG indicator 16.7.2","l":"Perceptions can shift with elections or news that have nothing to do with the programme.","q":[null,null,null,null],"y":null,"of":null,"st":"Not due yet"},{"c":"O1.1","r":"O1","n":"Graduates in work at 3 months","d":"Share of graduates reached at 3 months who did paid work or ran a business in the last 7 days.","u":"%","sp":"Sex, district, wage or self-employed","s":"Monthly centre report (DHIS2)","f":"Monthly","o":"Centre managers","b":0.22,"bs":"Same question asked at enrolment","t":[0.6,0.62,0.65],"a":"Programme indicator","l":"Graduates who cannot be reached may be less likely to be in work, so the rate may be too high.","q":[0.5854,0.5818,0.5711,0.5612],"y":0.5751,"of":0.9584,"st":"On track"},{"c":"O1.2","r":"O1","n":"Graduates in work at 12 months","d":"Share of graduates reached at 12 months who did paid work or ran a business in the last 7 days.","u":"%","sp":"Sex, zone, wage or self-employed","s":"Graduate follow-up survey (Kobo)","f":"Yearly from 2026","o":"MEL officer","b":0.22,"bs":"Same question asked at enrolment","t":[null,0.55,0.6],"a":"Programme indicator","l":"More graduates are lost to follow-up at 12 months. Report the share reached beside the result.","q":[null,null,null,null],"y":null,"of":null,"st":"Not due yet"},{"c":"O1.3","r":"O1","n":"Graduates in a decent job at 3 months","d":"Share of graduates reached at 3 months whose work passes all four tests: pays at least the minimum wage, has a written contract or registered business, is 48 hours a week or less, and has no unsafe conditions reported.","u":"%","sp":"Sex, zone, test failed","s":"Graduate follow-up survey (Kobo)","f":"Quarterly","o":"MEL officer","b":0.08,"bs":"Same questions asked at enrolment","t":[0.4,0.45,0.5],"a":"Programme indicator, informed by the ILO idea of decent work","l":"A programme minimum, narrower than the ILO definition. Earnings are self-reported.","q":[0.1463,0.256,0.2077,0.2258],"y":0.2081,"of":0.5202,"st":"Behind"},{"c":"O2.1","r":"O2","n":"Graduates with stronger soft skills","d":"Share of graduates whose score on the 40-point soft skills assessment rose by 5 points or more between entry and exit.","u":"%","sp":"Sex, zone, disability","s":"Skills assessment at entry and exit","f":"Quarterly","o":"Lead trainers","b":null,"bs":"No baseline: this measures change","t":[0.7,0.75,0.8],"a":"Programme indicator","l":"Self-rated items can fall as people become better judges of their own skills.","q":[0.7292,0.7014,0.7014,0.7778],"y":0.7241,"of":1.0344,"st":"On track"},{"c":"O2.2","r":"O2","n":"Graduates who pass the technical assessment","d":"Share of graduates who pass the practical test for their trade, marked by an assessor from another centre.","u":"%","sp":"Sex, zone, trade","s":"Skills assessment at entry and exit","f":"Quarterly","o":"Lead trainers","b":0.68,"bs":"2024 intake","t":[0.8,0.85,0.85],"a":"Programme indicator","l":"Only comparable if every centre uses the same test and marking guide.","q":[0.8472,0.8472,0.7986,0.8333],"y":0.8315,"of":1.0394,"st":"On track"},{"c":"O3.1","r":"O3","n":"Youth council proposals acted on","d":"Share of proposals recorded by youth councils that the centre put in place, or answered with a dated plan, within 90 days.","u":"%","sp":"Zone, type of proposal","s":"Programme records","f":"Quarterly","o":"Youth engagement officer","b":0,"bs":"Councils are new in 2025","t":[0.6,0.65,0.7],"a":"Programme indicator","l":"Easy proposals raise the rate. Review a sample of proposals each quarter.","q":[0.3208,0.4096,0.4257,0.4407],"y":0.4113,"of":0.6854,"st":"Behind"},{"c":"O3.2","r":"O3","n":"Graduates who feel they can influence their centre","d":"Share of graduates who agree or strongly agree that young people can change how the centre is run.","u":"%","sp":"Sex, zone, disability","s":"Graduate follow-up survey (Kobo)","f":"Quarterly","o":"MEL officer","b":0.35,"bs":"2024 graduates","t":[0.65,0.7,0.75],"a":"Programme indicator","l":"People may give the answer they think staff want. Use interviewers from outside the centre.","q":[0.4959,0.496,0.5385,0.5376],"y":0.5159,"of":0.7937,"st":"Watch"},{"c":"P1.1","r":"P1","n":"Youth enrolled","d":"Number of people aged 15 to 35 who started a course in the period. Count each person once per course.","u":"Number","sp":"Sex, disability, district","s":"Monthly centre report (DHIS2)","f":"Monthly","o":"Centre managers","b":null,"bs":"Counted from zero each year","t":[11896,12500,13000],"a":"Programme indicator","l":"Missing reports lower the total. Read it beside M.1.","q":[3078,2666,2615,2590],"y":10949,"of":0.9204,"st":"On track"},{"c":"P1.2","r":"P1","n":"Completion rate","d":"Share of youth due to finish in the period who completed the course.","u":"%","sp":"Sex, district","s":"Monthly centre report (DHIS2)","f":"Monthly","o":"Centre managers","b":0.78,"bs":"2024 intake","t":[0.85,0.86,0.88],"a":"Programme indicator","l":"Needs the due-to-complete number to be updated when a course is extended.","q":[0.8297,0.825,0.8366,0.8192],"y":0.8275,"of":0.9736,"st":"On track"},{"c":"P1.3","r":"P1","n":"Young women as a share of enrolment","d":"Share of enrolled youth who are women.","u":"%","sp":"District","s":"Monthly centre report (DHIS2)","f":"Monthly","o":"Centre managers","b":0.41,"bs":"2024 intake","t":[0.5,0.5,0.5],"a":"Programme indicator","l":"The programme average can hide large gaps between districts.","q":[0.4633,0.4887,0.4551,0.4792],"y":0.4713,"of":0.9426,"st":"On track"},{"c":"P1.4","r":"P1","n":"Youth with a disability as a share of enrolment","d":"Share of enrolled youth who answer \"a lot of difficulty\" or \"cannot do at all\" to one or more of the six Washington Group questions.","u":"%","sp":"District","s":"Monthly centre report (DHIS2)","f":"Monthly","o":"Centre managers","b":0.03,"bs":"2024 intake","t":[0.05,0.05,0.06],"a":"Washington Group Short Set on Functioning","l":"Not designed to identify every condition, such as mental health conditions.","q":[0.0465,0.0503,0.0501,0.0494],"y":0.049,"of":0.9791,"st":"On track"},{"c":"P2.1","r":"P2","n":"Trainers certified","d":"Number of trainers who passed the coaching and inclusion course in the year.","u":"Number","sp":"Sex, zone","s":"Programme records","f":"Quarterly","o":"Training manager","b":null,"bs":"Counted from zero each year","t":[108,72,72],"a":"Programme indicator","l":"Counts certificates, not whether teaching improved. Pair it with lesson observations.","q":[31,29,24,17],"y":101,"of":0.9352,"st":"On track"},{"c":"P2.2","r":"P2","n":"Youth placed in work experience","d":"Number of youth who completed at least 4 weeks with an employer.","u":"Number","sp":"Sex, zone","s":"Programme records","f":"Quarterly","o":"Employer partnerships officer","b":null,"bs":"Counted from zero each year","t":[4500,5200,6000],"a":"Programme indicator","l":"Does not show the quality of the placement.","q":[925,1005,990,1030],"y":3950,"of":0.8778,"st":"Watch"},{"c":"P2.3","r":"P2","n":"Employers with a signed agreement","d":"Number of new employers that signed a placement agreement in the year.","u":"Number","sp":"Zone, sector","s":"Programme records","f":"Quarterly","o":"Employer partnerships officer","b":null,"bs":"Counted from zero each year","t":[360,200,200],"a":"Programme indicator","l":"A signature does not mean the employer took anyone on. Read it beside P2.2.","q":[91,91,82,78],"y":342,"of":0.95,"st":"On track"},{"c":"P3.1","r":"P3","n":"Centres with a working youth council","d":"Number of centres whose council met at least once in the quarter, kept minutes, and has young women in at least 40% of seats.","u":"Number","sp":"Zone","s":"Programme records","f":"Quarterly","o":"Youth engagement officer","b":0,"bs":"Councils are new in 2025","t":[36,36,36],"a":"Programme indicator","l":"Shows that councils exist, not that anyone listens. O3.1 covers that.","q":[21,27,30,33],"y":33,"of":0.9167,"st":"On track"},{"c":"P3.2","r":"P3","n":"Feedback closed within 14 days","d":"Share of feedback and complaints that got a final answer within 14 days. Safeguarding reports go to a separate, faster channel and are never counted here.","u":"%","sp":"Zone, type","s":"Programme records","f":"Quarterly","o":"Youth engagement officer","b":null,"bs":"New channel in 2025","t":[0.9,0.9,0.95],"a":"Programme indicator","l":"Very few complaints may mean people do not trust the channel.","q":[0.8129,0.8387,0.8483,0.8678],"y":0.8453,"of":0.9393,"st":"On track"},{"c":"M.1","r":"M","n":"Reports received","d":"Share of expected monthly centre reports that arrived.","u":"%","sp":"District","s":"Monthly centre report (DHIS2)","f":"Monthly","o":"MEL officer","b":0.88,"bs":"2024 reporting records","t":[0.95,0.97,0.98],"a":"Data quality","l":"A report can arrive and still be wrong. The checks tab covers accuracy.","q":[0.963,0.9537,0.9167,0.9074],"y":0.9352,"of":0.9844,"st":"On track"},{"c":"M.2","r":"M","n":"Reports received on time","d":"Share of expected monthly centre reports that arrived within 15 days of the end of the month.","u":"%","sp":"District","s":"Monthly centre report (DHIS2)","f":"Monthly","o":"MEL officer","b":0.71,"bs":"2024 reporting records","t":[0.9,0.92,0.95],"a":"Data quality","l":"Late reports can still be used for yearly results.","q":[0.8426,0.8796,0.8333,0.7963],"y":0.838,"of":0.9311,"st":"On track"}],"jobs":{"M-":89,"F-":117,"F1110":3,"M1111":62,"M1011":2,"F0111":46,"F1111":36,"F1011":2,"F0011":8,"M0111":58,"M1101":6,"M0110":5,"M1110":9,"F1010":3,"M0011":3,"F0010":1,"F0110":5,"F1101":5,"F0101":7,"M0101":3,"F0000":1}};
+const $=id=>document.getElementById(id), cls={'On track':'','Watch':'w','Behind':'b','Not due yet':'n'};
+const res=Object.fromEntries(DATA.res.map(r=>[r[0],r])), of=k=>DATA.ind.filter(i=>i.r===k);
+const fmt=(v,u)=>v==null?'None':u==='%'?Math.round(v*100)+'%':v.toLocaleString('en');
+const badge=s=>`<span class="st ${cls[s]}">${s}</span>`;
+let step='O1', code='O1.3';
+const node=(k,wide)=>`<button type="button" class="node${wide?' wide':''}" data-k="${k}" aria-pressed="${k===step}"><span>${res[k][2]}</span><span class="dots">${Object.keys(cls).map(s=>[s,of(k).filter(i=>i.st===s).length]).filter(x=>x[1]).map(([s,n])=>`<span class="st ${cls[s]}">${n} ${s.toLowerCase()}</span>`).join('')}</span></button>`;
+$('toc').innerHTML=`<p class="lab">Impact: the long-term change</p>${node('IM',1)}<p class="lab">Outcomes: what changes for young people</p>${['O1','O2','O3'].map(k=>node(k)).join('')}<p class="lab">Outputs: what the programme delivers</p>${['P2','P1','P3'].map(k=>node(k)).join('')}<p class="lab">Reporting: what keeps the numbers reliable</p>${node('M',1)}`;
+function list(){
+  const r=res[step];
+  document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed',n.dataset.k===step));
+  $('list').innerHTML=`<h3>${r[2]}</h3><p class="note" style="margin:0 0 14px">This depends on: ${r[3][0].toLowerCase()+r[3].slice(1)}.</p>`+of(step).map(i=>{
+    const goal=i.t[0]??i.t[1]??i.t[2], yr=i.t[0]!=null?2025:i.t[1]!=null?2026:2027, max=i.u==='%'?1:Math.max(goal,i.y||0)*1.08, p=v=>v/max*100+'%';
+    return `<button type="button" class="ind" data-c="${i.c}" aria-pressed="${i.c===code}"><span class="top"><span>${i.n}</span>${badge(i.st)}</span><span class="track">${i.y!=null?`<i style="width:${p(i.y)}"></i>`:''}${i.b!=null?`<u style="left:${p(i.b)}"></u>`:''}<b style="left:${p(goal)}"></b></span><span class="sub"><span>${i.y!=null?`2025 result: ${fmt(i.y,i.u)}`:'No result due in 2025'}</span><span>${i.b!=null?`Baseline ${fmt(i.b,i.u)}, `:''}${yr} target ${fmt(goal,i.u)}</span></span></button>`}).join('')
+    +'<div class="key"><span class="k1">Result</span><span class="k2">Target</span><span class="k3">Baseline</span></div>';
+}
+function ref(){
+  const i=DATA.ind.find(i=>i.c===code), row=(a,b)=>`<dt>${a}</dt><dd>${b}</dd>`;
+  $('ref').innerHTML=`<h3>${i.n}</h3><p>${i.d}</p>`+(i.y!=null?`<div class="qs">${i.q.map((v,n)=>`<div>Quarter ${n+1}<b>${fmt(v,i.u)}</b></div>`).join('')}</div>`:'')
+   +`<dl>${row('Targets',i.t.map((v,n)=>v==null?'':`${2025+n}: ${fmt(v,i.u)}`).filter(Boolean).join(', '))+row('Baseline',i.b==null?i.bs:`${fmt(i.b,i.u)} (${i.bs})`)+row('Split by',i.sp)+row('Source',i.s)+row('Collected',i.f+', by the '+i.o.replace(/^(?!MEL)./,c=>c.toLowerCase()))+row('Based on',i.a)+row('Limits',i.l)}</dl>`;
+}
+$('toc').addEventListener('click',e=>{const b=e.target.closest('.node');if(b){step=b.dataset.k;code=of(step)[0].c;list();ref();if(innerWidth<=820)$('list').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.ind');if(b){code=b.dataset.c;$('list').querySelectorAll('.ind').forEach(x=>x.setAttribute('aria-pressed',x===b));ref()}});
+list();ref();
+
+const tests=[['Has a contract','A written contract, or a registered business'],['Pays enough','At least the minimum monthly wage'],['Is safe','No injuries, dangerous equipment or threats reported'],['Has reasonable hours','48 hours a week or less']];
+$('checks').innerHTML=tests.map((t,i)=>`<label><input type="checkbox" id="test${i}" checked><span>${t[0]}<small>${t[1]}</small></span></label>`).join('');
+function job(){
+  const on=tests.map((t,i)=>$('test'+i).checked), n=on.filter(Boolean).length;
+  const share=sx=>{let a=0,ok=0;for(const [k,v] of Object.entries(DATA.jobs))if(!sx||k[0]===sx){a+=v;if(k[1]!=='-'&&on.every((o,i)=>!o||k[i+1]==='1'))ok+=v}return Math.round(ok/a*100)};
+  const all=share();
+  $('big').textContent=all+'%';
+  $('say').textContent=n===0?'of graduates did any paid work in the last week. This is the usual job count.':`of graduates have a job that passes ${n===4?'all four tests':n===1?'this one test':`these ${n===2?'two':'three'} tests`}.`;
+  $('hb').innerHTML=[['Young women','F'],['Young men','M']].map(([l,s])=>`<div class="hb"><span>${l}</span><span><i style="width:${share(s)}%"></i></span><b>${share(s)}%</b></div>`).join('');
+}
+$('checks').addEventListener('change',job);job();
+}
+</script>
+</body>
+</html>
