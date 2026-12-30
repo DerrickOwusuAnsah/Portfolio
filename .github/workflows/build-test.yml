@@ -1,0 +1,14 @@
+name: Build test
+on:
+  push:
+    branches: [build-test]
+permissions: {}
+jobs:
+  latest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps: [{run: echo ok}]
+  pinned:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 2
+    steps: [{run: echo ok}]
