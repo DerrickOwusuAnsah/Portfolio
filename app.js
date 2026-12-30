@@ -86,6 +86,8 @@ $('c-close').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 show('All');
 
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('derrickoansah@gmail.com');$('copied').textContent='Copied'}catch{$('copied').textContent='Copying is blocked here. The address is derrickoansah@gmail.com'}});
+
 // Colour buttons, for trying colours before changing settings.js
 const picks=[...document.querySelectorAll('[data-set]')],mark=()=>picks.forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===document.documentElement.dataset.c));
 picks.forEach(b=>b.addEventListener('click',()=>{document.documentElement.dataset.c=b.dataset.set;mark()}));
